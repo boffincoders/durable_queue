@@ -1,6 +1,6 @@
 name: durable_queue_sqlite
-description: SQLite storage for durable_queue on mobile, desktop, and web. Persists tasks across app restarts with indexed, transactional queries.
-version: 1.2.0
+description: 'SQLite storage for durable_queue: an offline Flutter task queue that survives app restarts and crashes, on Android, iOS, desktop, and web.'
+version: 1.2.1
 repository: https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue_sqlite
 issue_tracker: https://github.com/boffincoders/durable_queue/issues
 topics:
@@ -25,8 +25,8 @@ platforms:
 resolution: workspace
 
 dependencies:
-  durable_queue: ^1.1.0
-  sqlite3: ^3.7.0
+  durable_queue: ^1.1.1
+  sqlite3: ^3.9.2
 
 dev_dependencies:
   durable_queue_test_support:

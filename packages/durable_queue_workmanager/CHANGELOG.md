@@ -1,3 +1,10 @@
+## 1.1.2
+
+Documentation only.
+
+* A clearer README title and pub.dev description, saying what the package
+  does for an offline-first Flutter app.
+
 ## 1.1.1
 
 * Fix: a background drain that loses its lease, for example after the job

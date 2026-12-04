@@ -1,3 +1,10 @@
+## 1.2.1
+
+Documentation only.
+
+* A clearer README title and pub.dev description, saying what the package
+  does for an offline-first Flutter app.
+
 ## 1.2.0
 
 * A row whose record cannot be read no longer stops the queue: `get`

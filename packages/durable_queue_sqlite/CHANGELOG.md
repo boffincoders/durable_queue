@@ -1,3 +1,14 @@
+## 1.2.1
+
+* `tool/crash_test.dart`: a reproducible crash-recovery test. It kills a
+  process running the queue with `SIGKILL` at random moments until all work
+  is done, then checks that nothing was lost, failed, or ran out of order.
+  CI runs it on every push.
+* Tests with several isolates on one database: one enqueues while another
+  runs the queue, and two take turns through `SqliteQueueLease`; every task
+  runs once.
+* A clearer README title and pub.dev description.
+
 ## 1.2.0
 
 * A row whose record cannot be read no longer stops the queue. Before, the

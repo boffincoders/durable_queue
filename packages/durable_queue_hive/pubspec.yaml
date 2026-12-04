@@ -1,6 +1,6 @@
 name: durable_queue_hive
-description: Hive storage for durable_queue, on hive_ce. Tasks survive restarts and crashes on mobile, desktop, and web.
-version: 1.0.2
+description: 'Hive (hive_ce) storage for durable_queue: an offline Flutter task queue that survives app restarts and crashes, on mobile, desktop, and web.'
+version: 1.0.3
 repository: https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue_hive
 issue_tracker: https://github.com/boffincoders/durable_queue/issues
 topics:
@@ -16,9 +16,9 @@ environment:
 resolution: workspace
 
 dependencies:
-  crypto: ^3.0.6
-  durable_queue: ^1.1.0
-  hive_ce: ^2.22.0
+  crypto: ^3.0.8
+  durable_queue: ^1.1.1
+  hive_ce: ^2.24.0
 
 dev_dependencies:
   durable_queue_test_support:

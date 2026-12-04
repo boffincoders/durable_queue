@@ -1,4 +1,4 @@
-# durable_queue_encryption
+# durable_queue_encryption — AES-256 Encrypted Storage for Flutter Task Queues
 
 Encrypts what [`durable_queue`](https://pub.dev/packages/durable_queue) tasks contain before they are written: payloads, error messages, and by default deduplication keys and groups. It wraps any storage, including [`durable_queue_sqlite`](https://pub.dev/packages/durable_queue_sqlite), and the queue works as before.
 

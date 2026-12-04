@@ -7,17 +7,20 @@
 /// Site-wide settings.
 abstract final class Site {
   static const name = 'durable_queue';
-  static const tagline = 'A durable task queue for Flutter and Dart';
+  static const tagline =
+      'A durable task orchestration and execution framework for Dart and '
+      'Flutter, designed for offline-first and production-grade applications';
 
   /// The home page's `<title>`.
   static const homeTitle =
-      'durable_queue: a durable task queue for Flutter and Dart';
+      'durable_queue: offline-first task queue and workflow framework for '
+      'Flutter and Dart';
   static const description =
-      'A durable, persistent task queue for Flutter and Dart: with SQLite or '
-      'Hive storage, tasks are stored before enqueue returns and retried with '
-      'backoff across restarts and crashes; they wait for the network, and '
-      'can hand uploads to the operating system so they finish after the app '
-      'is closed.';
+      'durable_queue is a durable task queue and workflow framework for '
+      'Flutter and Dart. Tasks are stored before enqueue returns, retried with '
+      'backoff across restarts and crashes, wait for the network, run in '
+      'Workmanager background jobs, and can hand uploads and HTTP requests to '
+      'the operating system so they finish after the app is closed.';
   static const url = 'https://boffincoders.github.io/durable_queue/';
   static const basePath = '/durable_queue/';
   static const repo = 'https://github.com/boffincoders/durable_queue';
@@ -104,35 +107,70 @@ const packages = [
     'durable_queue',
     'The engine: tasks, retries, priorities, dependencies, rate limits, '
         'gates. Pure Dart, no runtime dependencies.',
+    metaTitle:
+        'durable_queue: offline-first task queue and workflow framework for '
+        'Flutter and Dart',
+    metaDescription:
+        'A durable task orchestration and execution framework for Dart and '
+        'Flutter: an offline-first task queue with retries, workflows, crash '
+        'recovery, and background work.',
   ),
   Package(
     'durable_queue_sqlite',
     'SQLite storage: tasks survive restarts and crashes, on mobile, desktop, '
         'and the web.',
+    metaTitle:
+        'durable_queue_sqlite: SQLite storage for a Flutter offline queue',
+    metaDescription:
+        'SQLite storage for durable_queue: an offline Flutter task queue that '
+        'survives app restarts and crashes, on Android, iOS, desktop, and web.',
   ),
   Package(
     'durable_queue_hive',
     'Hive storage on hive_ce, for apps that already use Hive.',
+    metaTitle: 'durable_queue_hive: Hive storage for a Flutter offline queue',
+    metaDescription:
+        'Hive (hive_ce) storage for durable_queue: an offline Flutter task '
+        'queue that survives app restarts and crashes.',
   ),
   Package(
     'durable_queue_drift',
     'drift storage, inside the drift database your app already has.',
+    metaTitle: 'durable_queue_drift: drift storage for a Flutter offline queue',
+    metaDescription:
+        'Drift database storage for durable_queue: keep an offline Flutter task '
+        'queue in the drift database your app already has.',
   ),
   Package(
     'durable_queue_encryption',
     'Encrypts stored payloads and error messages with AES-256-GCM. Wraps any '
         'storage.',
+    metaTitle:
+        'durable_queue_encryption: encrypted storage for Flutter task queues',
+    metaDescription:
+        'AES-256-GCM encryption at rest for durable_queue: encrypts Flutter task '
+        'queue payloads and errors in SQLite, drift, or any storage.',
   ),
   Package(
     'durable_queue_dio',
     'Dio integration: HTTP retry rules, Retry-After, idempotency keys, '
         'queued requests.',
+    metaTitle:
+        'durable_queue_dio: offline Dio requests with retries for Flutter',
+    metaDescription:
+        'Offline Dio requests for Flutter: queued HTTP requests with retry '
+        'rules, Retry-After, idempotency keys, and per-host rate limits.',
   ),
   Package(
     'durable_queue_flutter',
     'Starts the queue with the app, pauses it in the background, rebuilds '
         'widgets from stored tasks, and adds a queue inspector screen.',
     flutter: true,
+    metaTitle: 'durable_queue_flutter: Flutter widgets, lifecycle, and queue inspector',
+    metaDescription:
+        'Flutter integration for durable_queue: start the queue with the app '
+        'lifecycle, rebuild widgets from tasks, and debug with a queue '
+        'inspector screen.',
   ),
   Package(
     'durable_queue_connectivity',

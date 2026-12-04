@@ -1,3 +1,12 @@
+## 1.1.2
+
+Documentation only.
+
+* New positioning: a durable task orchestration and execution framework
+  for Dart and Flutter, designed for offline-first and production-grade
+  applications. README title, pub.dev description, and topics (`workflow`
+  replaces `persistence`) say so.
+
 ## 1.1.1
 
 * Fix: `onDuplicate: DuplicatePolicy.replace` now gives the replaced task
