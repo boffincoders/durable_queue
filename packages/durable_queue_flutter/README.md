@@ -1,4 +1,4 @@
-# durable_queue_flutter
+# durable_queue_flutter — Flutter Widgets, App Lifecycle, and Queue Inspector
 
 Flutter integration for [`durable_queue`](https://pub.dev/packages/durable_queue): start the queue with the app, pause it while the app is in the background, and rebuild widgets from stored tasks.
 
@@ -6,8 +6,8 @@ Flutter integration for [`durable_queue`](https://pub.dev/packages/durable_queue
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.1
-  durable_queue_flutter: ^1.1.0
+  durable_queue: ^1.1.2
+  durable_queue_flutter: ^1.1.1
 ```
 
 Requires Flutter 3.13 or later.

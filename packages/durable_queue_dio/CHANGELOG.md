@@ -1,3 +1,10 @@
+## 1.0.2
+
+Documentation only.
+
+* A clearer README title and pub.dev description, saying what the package
+  does for an offline-first Flutter app.
+
 ## 1.0.1
 
 * Requires `durable_queue` 1.1.0 or later. No other changes.

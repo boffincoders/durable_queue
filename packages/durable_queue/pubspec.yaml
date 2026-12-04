@@ -1,6 +1,6 @@
 name: durable_queue
-description: 'A durable task queue for Flutter and Dart: persistent, retryable tasks that survive crashes and restarts, with priorities, dependencies, offline waiting, and recovery.'
-version: 1.1.1
+description: 'A durable task orchestration and execution framework for Dart and Flutter: an offline-first task queue with retries, workflows, crash recovery, and background work.'
+version: 1.1.2
 repository: https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue
 issue_tracker: https://github.com/boffincoders/durable_queue/issues
 documentation: https://boffincoders.github.io/durable_queue/
@@ -9,7 +9,7 @@ topics:
   - retry
   - offline
   - background
-  - persistence
+  - workflow
 screenshots:
   - description: Photo uploads that finish after the app is closed, shown by the demo app and its test server.
     path: screenshots/demo.webp

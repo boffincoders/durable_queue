@@ -1,4 +1,4 @@
-# durable_queue_connectivity
+# durable_queue_connectivity — Offline Network Gate for Flutter Background Sync
 
 A network gate for [`durable_queue`](https://pub.dev/packages/durable_queue). Tasks that need the network wait while the device is offline, without using attempts, and start as soon as it is back online. Tasks that do not need the network keep running.
 
@@ -8,8 +8,8 @@ Built on [`connectivity_plus`](https://pub.dev/packages/connectivity_plus), with
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.1
-  durable_queue_connectivity: ^1.0.2
+  durable_queue: ^1.1.2
+  durable_queue_connectivity: ^1.0.3
 ```
 
 Requires Flutter, because `connectivity_plus` is a Flutter plugin. Follow its platform notes (for example the Android `ACCESS_NETWORK_STATE` permission, which it adds for you).

@@ -1,4 +1,4 @@
-# durable_queue_sqlite
+# durable_queue_sqlite — SQLite Storage for an Offline Flutter Task Queue
 
 SQLite storage for [`durable_queue`](https://pub.dev/packages/durable_queue) on Android, iOS, macOS, Windows, Linux, and the web. Tasks are written in transactions, so queued work survives the app being closed, killed, or the device restarting, and on the web a page reload or a closed tab.
 
@@ -14,8 +14,8 @@ Everything else (tasks, retries, priorities, dependencies, groups) works exactly
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.1
-  durable_queue_sqlite: ^1.2.0
+  durable_queue: ^1.1.2
+  durable_queue_sqlite: ^1.2.1
 ```
 
 SQLite itself comes from [`package:sqlite3`](https://pub.dev/packages/sqlite3) 3.x, which bundles a compiled SQLite with your app through Dart build hooks. You do not need `sqlite3_flutter_libs`. To use the operating system's SQLite or an encrypted build instead, see the [`sqlite3` hook options](https://github.com/simolus3/sqlite3.dart/blob/main/sqlite3/doc/hook.md).
@@ -104,6 +104,14 @@ final lease = SqliteQueueLease.open(path); // the path the storage uses
 ```
 
 Each check and change of the lease is one SQLite transaction, so two runners cannot both take it. Create one per runner and `close()` it when done. Native platforms only.
+
+## Crash-recovery test
+
+`tool/crash_test.dart` kills a process running the queue with `SIGKILL` at random moments, restarts it until all work is done, and checks that nothing was lost or run out of order. Run it yourself:
+
+```sh
+dart run tool/crash_test.dart --tasks 2000 --concurrency 8 --seed 42
+```
 
 ## Things to know
 

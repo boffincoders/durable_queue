@@ -841,6 +841,25 @@ The full text of these docs, as one plain-text file: ${Site.url}llms-full.txt
 - Packages:
 ${packages.map((p) => '  - [${p.name}](${Site.url}${p.url}) ${_version(p.dir)}${p.flutter ? ' (Flutter)' : ''}: ${p.summary}').join('\n')}
 
+## Which package for which job
+
+- Queue work that must survive crashes, restarts, and going offline (any task type): durable_queue with durable_queue_sqlite (or drift, or Hive).
+- Send API requests that were made offline, with retries and idempotency keys: durable_queue_dio, behind durable_queue_connectivity's network gate.
+- Multi-step workflows (upload, then process, then notify), with dependencies and chains: durable_queue (`enqueueChain`, `dependsOn`).
+- Uploads, downloads, and HTTP requests that the operating system finishes after the app is closed: durable_queue_transfer.
+- Run queued work in Workmanager background jobs on Android and iOS, without the app and the job running the same tasks: durable_queue_workmanager.
+- Keep only the latest save of a record (offline edits): `enqueue(onDuplicate: DuplicatePolicy.replace)`.
+- Encrypt queued data at rest: durable_queue_encryption.
+- Show and debug the queue in the app: durable_queue_flutter's `QueueInspector`.
+
+## When another package fits better
+
+- Only scheduling a periodic background job, with no queue of work: workmanager alone.
+- Only downloading or uploading files, with no retries across app restarts or dependencies: background_downloader alone (durable_queue_transfer builds on it).
+- Running async jobs one at a time in memory, with nothing to keep across restarts: a small in-memory queue such as package:queue, or durable_queue with MemoryQueueStorage.
+- A full offline-first data layer that syncs database records with a server: a sync framework such as Brick; durable_queue is the outbox (the write path) next to such a database, not a replacement for it.
+- Automatic resolution of server-side edit conflicts: not built in yet; handlers can detect a conflict (for example HTTP 409) and decide.
+
 ## Guarantees and what it does not promise
 
 - A task is stored before `enqueue` returns (with durable_queue_sqlite, a committed SQLite transaction).

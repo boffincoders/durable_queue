@@ -1,4 +1,4 @@
-# durable_queue_dio
+# durable_queue_dio — Offline Dio Requests with Retries and Idempotency for Flutter
 
 [Dio](https://pub.dev/packages/dio) integration for [`durable_queue`](https://pub.dev/packages/durable_queue): retry the HTTP failures worth retrying, wait as long as the server asks, send idempotency keys, cancel requests in flight, and queue plain HTTP requests that survive app restarts.
 
@@ -7,9 +7,9 @@
 ```yaml
 dependencies:
   dio: ^5.11.1
-  durable_queue: ^1.1.1
-  durable_queue_dio: ^1.0.1
-  durable_queue_sqlite: ^1.2.0 # optional: keep requests across restarts
+  durable_queue: ^1.1.2
+  durable_queue_dio: ^1.0.2
+  durable_queue_sqlite: ^1.2.1 # optional: keep requests across restarts
 ```
 
 ## Queue an HTTP request

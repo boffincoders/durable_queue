@@ -1,4 +1,4 @@
-# durable_queue_drift
+# durable_queue_drift — Drift Database Storage for an Offline Flutter Task Queue
 
 [drift](https://pub.dev/packages/drift) storage for [`durable_queue`](https://pub.dev/packages/durable_queue): queued tasks are kept in your app's own drift database, so they survive app restarts and crashes without a second database file. Use it when your app already uses drift.
 

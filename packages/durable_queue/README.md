@@ -1,4 +1,6 @@
-# durable_queue
+# durable_queue — Offline-First Task Queue and Workflow Framework for Flutter and Dart
+
+A durable task orchestration and execution framework for Dart and Flutter, designed for offline-first and production-grade applications.
 
 A durable task queue for Flutter and Dart: persistent, retryable tasks that survive crashes, restarts, and going offline.
 
@@ -66,7 +68,7 @@ The features come in three layers. Most apps need only the first.
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.1
+  durable_queue: ^1.1.2
 ```
 
 ## Packages
