@@ -7,7 +7,7 @@ Flutter integration for [`durable_queue`](https://pub.dev/packages/durable_queue
 ```yaml
 dependencies:
   durable_queue: ^1.1.1
-  durable_queue_flutter: ^1.0.2
+  durable_queue_flutter: ^1.1.0
 ```
 
 Requires Flutter 3.13 or later.
@@ -86,6 +86,23 @@ QueueProgressBuilder(
 ```
 
 The progress is null before the task reports any and between attempts. `queue.watchProgress(id)` is the stream behind it. They use the streams `queue.watchTask(id)` and `queue.watchGroup(group, status:)`, which you can also use directly, for example with your own state management. `watchGroup` reloads the group on changes, so keep groups to the size of a screen.
+
+## Inspect the queue
+
+`QueueInspector` is a screen for debugging and support: task counts per status, a list of tasks with their failures, and buttons to retry, cancel, hold, release, or delete them. It updates as the queue changes.
+
+```dart
+// For example behind a debug menu or a support screen.
+QueueInspector(queue: queue) // or inside a DurableQueueScope: QueueInspector()
+```
+
+* Tap a status to list only those tasks, and a task to see its details: keys, times, dependencies, the hand-off reference, and every recorded failure.
+* Payloads are hidden, because they can hold personal data. Pass `showPayloads: true` to show them, for example in debug builds only.
+* `group: 'photos'` limits it to one group. It follows the system's light or dark mode.
+* It uses only `package:flutter/widgets.dart`, so it fits a Material, Cupertino, or custom app. Give it a bounded height, such as a whole page.
+* Each update reads the counts and the listed tasks from storage. On a queue with a long history, select a status, and purge finished tasks you no longer need.
+
+To build your own screen, use `QueueInspectorController`: it holds the counts, the filtered tasks, and the same actions, and notifies its listeners.
 
 ## With other durable_queue packages
 

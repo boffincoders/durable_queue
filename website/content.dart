@@ -130,8 +130,8 @@ const packages = [
   ),
   Package(
     'durable_queue_flutter',
-    'Starts the queue with the app, pauses it in the background, and '
-        'rebuilds widgets from stored tasks.',
+    'Starts the queue with the app, pauses it in the background, rebuilds '
+        'widgets from stored tasks, and adds a queue inspector screen.',
     flutter: true,
   ),
   Package(

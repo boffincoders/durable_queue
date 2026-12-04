@@ -47,15 +47,64 @@ class DemoApp extends StatelessWidget {
       title: 'durable_queue demo',
       color: _accent,
       textStyle: const TextStyle(color: _ink, fontSize: 15),
-      builder: (context, _) => _Home(demo: demo),
+      builder: (context, _) => _Shell(demo: demo),
+    );
+  }
+}
+
+/// Switches between the photo list and the queue inspector.
+class _Shell extends StatefulWidget {
+  const _Shell({required this.demo});
+
+  final Demo demo;
+
+  @override
+  State<_Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<_Shell> {
+  var _inspecting = false;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_inspecting) {
+      return _Home(
+        demo: widget.demo,
+        onInspect: () async => setState(() => _inspecting = true),
+      );
+    }
+    final padding = MediaQuery.paddingOf(context);
+    return ColoredBox(
+      color: _paper,
+      child: Padding(
+        padding: EdgeInsets.only(top: padding.top, bottom: padding.bottom),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: _Button(
+                  'Back to photos',
+                  () async => setState(() => _inspecting = false),
+                ),
+              ),
+            ),
+            // The whole queue: photos, their announcements, and notes.
+            Expanded(child: QueueInspector(queue: widget.demo.queue)),
+          ],
+        ),
+      ),
     );
   }
 }
 
 class _Home extends StatelessWidget {
-  const _Home({required this.demo});
+  const _Home({required this.demo, required this.onInspect});
 
   final Demo demo;
+  final Future<void> Function() onInspect;
 
   @override
   Widget build(BuildContext context) {
@@ -90,8 +139,10 @@ class _Home extends StatelessWidget {
                   'Add a 20 MB photo',
                   () => demo.addPhotos(count: 1, sizeKb: 20 * 1024),
                 ),
+                _Button('Add 2 notes', () => demo.addNotes(count: 2)),
                 _Button('Retry failed', () => demo.queue.retryFailed()),
                 _Button('Clear finished', demo.clearFinished),
+                _Button('Inspector', onInspect),
               ],
             ),
             const SizedBox(height: 16),
