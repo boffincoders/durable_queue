@@ -1,3 +1,13 @@
+## 1.1.0
+
+* `QueueInspector`: a screen for debugging and support. Task counts per
+  status, a filterable list of tasks with their failures, and buttons to
+  retry, cancel, hold, release, delete, and retry every failed task. It
+  updates as the queue changes, hides payloads unless `showPayloads` is
+  true, follows light and dark mode, and uses only `package:flutter/widgets.dart`.
+* `QueueInspectorController`: the counts, tasks, and actions behind it, for
+  building another screen.
+
 ## 1.0.2
 
 * Fix: with `closeOnDispose: true`, changing `pauseInBackground` or
