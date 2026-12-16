@@ -1,5 +1,7 @@
-/// Flutter integration for `durable_queue`: start the queue with the app,
-/// pause it in the background, and build UI from stored tasks.
+/// Flutter widgets and app lifecycle for a persistent task queue.
+///
+/// Start the queue with the app, pause it in the background, and build UI
+/// from stored tasks.
 library;
 
 export 'src/inspector/queue_inspector.dart';

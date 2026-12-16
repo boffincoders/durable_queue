@@ -1,4 +1,8 @@
-/// SQLite storage for `durable_queue`.
+/// SQLite storage for a persistent Flutter or Dart task queue.
+///
+/// Offline API requests, uploads, and sync survive app restarts and crashes
+/// on Android, iOS, macOS, Windows, Linux, and the web. On the web, SQLite
+/// runs as WebAssembly (`sqlite3.wasm`).
 ///
 /// ```dart
 /// final queue = DurableQueue(

@@ -1,6 +1,15 @@
 # durable_queue_workmanager — Flutter Background Tasks with Workmanager and a Durable Queue
 
+[![pub package](https://img.shields.io/pub/v/durable_queue_workmanager.svg)](https://pub.dev/packages/durable_queue_workmanager)
+[![pub points](https://img.shields.io/pub/points/durable_queue_workmanager.svg)](https://pub.dev/packages/durable_queue_workmanager/score)
+[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_workmanager/)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-d4a012)](https://pub.dev/packages/durable_queue_workmanager)
+
 Run [`durable_queue`](https://pub.dev/packages/durable_queue) tasks in [Workmanager](https://pub.dev/packages/workmanager) background jobs on Android and iOS, so queued work keeps going after the user leaves the app.
+
+If you searched for Flutter background tasks, or for a WorkManager alternative that remembers the work: this runs the persistent queue inside Workmanager. It does not replace Workmanager. Use Workmanager alone when you only need a periodic callback and nothing stored.
 
 The app and the background job open the same queue storage. A small lease makes them take turns: the app runs the queue while it is in the foreground, the background job runs it while the app is away, and a task is never started by both.
 
@@ -19,9 +28,9 @@ A starting `DurableQueue` treats every task still marked running as interrupted 
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.2
-  durable_queue_sqlite: ^1.2.1
-  durable_queue_workmanager: ^1.1.2
+  durable_queue: ^1.1.3
+  durable_queue_sqlite: ^1.2.2
+  durable_queue_workmanager: ^1.1.3
   workmanager: ^0.10.10
   path_provider: ^2.1.0
 ```

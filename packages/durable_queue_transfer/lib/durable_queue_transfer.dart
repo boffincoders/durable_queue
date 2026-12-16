@@ -1,5 +1,8 @@
-/// Uploads and downloads for `durable_queue` that continue while the app is
-/// in the background or closed, run by background_downloader.
+/// Background file upload and download for Flutter.
+///
+/// Transfers keep going after the app is minimised or closed. The operating
+/// system runs the transfer, through background_downloader. The queue keeps
+/// retries, dependencies, and the record of each task.
 library;
 
 export 'src/background_request.dart';

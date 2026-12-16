@@ -1,6 +1,15 @@
 # durable_queue_transfer — Flutter Background Uploads, Downloads, and HTTP Requests
 
+[![pub package](https://img.shields.io/pub/v/durable_queue_transfer.svg)](https://pub.dev/packages/durable_queue_transfer)
+[![pub points](https://img.shields.io/pub/points/durable_queue_transfer.svg)](https://pub.dev/packages/durable_queue_transfer/score)
+[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_transfer/)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_transfer)
+
 Uploads, downloads, and plain HTTP requests for [`durable_queue`](https://pub.dev/packages/durable_queue) that keep going after the user minimises or closes the app.
+
+If you searched for a Flutter background file upload, or an upload retry that continues after the app is closed, start here. Mobile is where the operating system keeps the transfer going. Desktop runs the same API, and the transfer stops with the app.
 
 ![Demo on an Android phone: photos are queued, the app goes to the home screen, the uploads still reach the server, and the server is told about each one when the app is opened again](https://raw.githubusercontent.com/boffincoders/durable_queue/main/docs/media/durable_queue_demo_android.gif)
 
@@ -20,9 +29,9 @@ The operating system runs the transfer, through [`background_downloader`](https:
 ```yaml
 dependencies:
   background_downloader: ^9.6.4
-  durable_queue: ^1.1.2
-  durable_queue_sqlite: ^1.2.1
-  durable_queue_transfer: ^1.1.1
+  durable_queue: ^1.1.3
+  durable_queue_sqlite: ^1.2.2
+  durable_queue_transfer: ^1.1.2
 ```
 
 Requires Flutter 3.47 or later (as `background_downloader` does). Follow `background_downloader`'s [setup](https://pub.dev/packages/background_downloader#initial-setup): on Android, Kotlin 2.1.0 or later; iOS 14 or later, HTTPS by default. Use storage that survives restarts, such as `durable_queue_sqlite`.

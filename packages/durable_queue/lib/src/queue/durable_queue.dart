@@ -52,10 +52,12 @@ String _defaultTaskId() {
   return buffer.toString();
 }
 
-/// Durable task queue.
+/// Durable task queue for Dart and Flutter.
 ///
-/// Give the queue a serializable [DurableTask] and a registered handler. It
-/// persists the task, runs it, and owns retries, concurrency, deduplication,
+/// Use it for offline API requests, retries of failed calls, background
+/// uploads, offline form submission, and offline-first sync. Give the queue
+/// a serializable [DurableTask] and a registered handler. It persists the
+/// task, runs it, and owns retries, concurrency, deduplication,
 /// cancellation, and restart recovery.
 ///
 /// ## Delivery

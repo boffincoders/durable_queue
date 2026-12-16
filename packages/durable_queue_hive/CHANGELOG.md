@@ -1,3 +1,12 @@
+## 1.0.4
+
+Documentation only.
+
+* The pub.dev description and topics name this package as persistent Hive
+  storage for a Flutter task queue (`task-queue`, `offline-first`,
+  `persistence`, `hive`, `retry`). README badges cover CI, pub.dev, the
+  licence, docs, and platforms.
+
 ## 1.0.3
 
 Documentation only.

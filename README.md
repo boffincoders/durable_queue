@@ -3,11 +3,30 @@
 A durable task orchestration and execution framework for Dart and Flutter, designed for offline-first and production-grade applications.
 
 [![pub package](https://img.shields.io/pub/v/durable_queue.svg)](https://pub.dev/packages/durable_queue)
+[![pub points](https://img.shields.io/pub/points/durable_queue.svg)](https://pub.dev/packages/durable_queue/score)
 [![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-boffincoders.github.io-d4a012.svg)](https://boffincoders.github.io/durable_queue/)
+[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue)
+[![WASM](https://img.shields.io/badge/wasm-compatible-6C4EE3)](https://dart.dev/web/wasm)
 
-**A durable task queue for Flutter and Dart: persistent, retryable tasks that survive crashes, restarts, and going offline.**
+**A persistent task queue for Flutter and Dart.** Offline API requests, retries of failed calls, background uploads, offline form submission, and offline-first sync survive crashes, restarts, and going offline.
+
+## Find it by the problem
+
+Developers search for the job, not for the name durable_queue. The [solutions guide](docs/solutions.md) is one section per search, with the package and a file you can run.
+
+| You searched for | What to use |
+| --- | --- |
+| [Flutter offline API requests](docs/solutions.md#flutter-offline-api-requests) | `durable_queue_dio` stores the request. `durable_queue_connectivity` waits while offline without using attempts. |
+| [Flutter retry failed API calls](docs/solutions.md#flutter-retry-failed-api-calls) | `RetryPolicy.exponential`, or Dio retry rules and `Retry-After`. |
+| [Flutter Dio retry](docs/solutions.md#flutter-dio-retry) | `durable_queue_dio`. |
+| [Flutter background file upload](docs/solutions.md#flutter-background-file-upload) and [Flutter upload retry](docs/solutions.md#flutter-upload-retry) | `durable_queue_transfer` hands the file to the OS. The queue retries a failure. |
+| [Flutter offline form submission](docs/solutions.md#flutter-offline-form-submission) | One stored request, a deduplication key, and an idempotency key. |
+| [Flutter offline-first synchronization](docs/solutions.md#flutter-offline-first-synchronization) and [Flutter offline data sync](docs/solutions.md#flutter-offline-data-sync) | Queue each change. `DuplicatePolicy.replace` keeps the latest edit. The queue is the outbox, not a conflict resolver. |
+| [Flutter persistent task queue](docs/solutions.md#flutter-persistent-task-queue) and [Flutter job queue](docs/solutions.md#flutter-job-queue) | The core plus SQLite, drift, or Hive. |
+| [Flutter background tasks](docs/solutions.md#flutter-background-tasks) | `durable_queue_flutter` pauses with the app. `durable_queue_workmanager` drains the queue while the app is away. |
+| [Flutter WorkManager alternative](docs/solutions.md#flutter-workmanager-alternative) | Not a replacement. The Workmanager package runs this queue inside Workmanager, with a lease so the app and the job do not run the same tasks. |
 
 Work such as uploads, messages, and sync is described as data, stored through a pluggable storage interface, and run by a worker that owns retries with backoff, concurrency and rate limits, priorities, dependencies, deduplication, waiting for the network, and crash recovery.
 
@@ -90,6 +109,7 @@ Every package is optional. Start with the core and its built-in pieces, then swa
 
 ## Guarantees and recipes
 
+* [Solutions](docs/solutions.md): offline API requests, failed-call retries, background uploads, offline forms, sync, and Workmanager, each with the package and a runnable example.
 * [What durable_queue guarantees](docs/guarantees.md): what is promised, what is not, and how it is tested, including the device kill tests.
 * [Cookbook](docs/cookbook.md): offline forms, ordered chat messages, upload then notify, rate-limited sync, background jobs, progress in the UI, failed work, and testing. Every recipe is a file that CI compiles.
 * [Benchmarks](docs/benchmarks.md): what storing, running, and recovering tasks costs with each storage, measured on GitHub's runners, with the method.
@@ -100,7 +120,7 @@ Every package is optional. Start with the core and its built-in pieces, then swa
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.2
+  durable_queue: ^1.1.3
 ```
 
 New to it? Start with the [quick start](docs/quickstart.md): a working offline outbox in five minutes. Then the [guide](packages/durable_queue/README.md) goes in three parts: [the basics](packages/durable_queue/README.md#part-1-the-basics) every app needs, [offline-first apps](packages/durable_queue/README.md#part-2-offline-first-apps), and [advanced](packages/durable_queue/README.md#part-3-advanced) features for complex production apps. Everything is also on the [documentation site](https://boffincoders.github.io/durable_queue/). Adapter authors should read the [storage contract](packages/durable_queue/STORAGE.md).
@@ -121,8 +141,8 @@ packages/
   durable_queue_sqlite/         SQLite storage (published to pub.dev)
   durable_queue_test_support/   shared test helpers (not published)
 benchmark/                      benchmarks behind docs/benchmarks.md
-docs/                           guarantees, cookbook, benchmarks, and media
-examples/
+docs/                           solutions, guarantees, cookbook, benchmarks, and media
+examples/                     demo app, cookbook recipes, and an index (examples/README.md)
   cookbook/                     the cookbook's recipes, checked by CI (not published)
   cookbook_stacks/              recipes with Firebase, Supabase, Riverpod, and Bloc (not published)
   durable_queue_demo/           demo app and kill tests (not published)

@@ -1,3 +1,19 @@
+## 1.1.3
+
+Documentation only.
+
+* The pub.dev description, topics, and the start of the README name the
+  jobs developers search for: offline API requests, retries of failed
+  calls, background uploads, offline form submission, and offline-first
+  sync. Topics are `task-queue`, `offline-first`, `background-tasks`,
+  `retry`, and `persistence`.
+* README badges for CI, the pub.dev version, pub points, the MIT licence,
+  docs, supported platforms, and WebAssembly. CI compiles the core with
+  `dart compile wasm`.
+* Library docs name the same jobs, so pub.dev API search can match them.
+* A solutions guide maps each of those searches to the package and the
+  runnable example.
+
 ## 1.1.2
 
 Documentation only.

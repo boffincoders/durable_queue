@@ -1,5 +1,12 @@
 # durable_queue_encryption — AES-256 Encrypted Storage for Flutter Task Queues
 
+[![pub package](https://img.shields.io/pub/v/durable_queue_encryption.svg)](https://pub.dev/packages/durable_queue_encryption)
+[![pub points](https://img.shields.io/pub/points/durable_queue_encryption.svg)](https://pub.dev/packages/durable_queue_encryption/score)
+[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_encryption/)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_encryption)
+
 Encrypts what [`durable_queue`](https://pub.dev/packages/durable_queue) tasks contain before they are written: payloads, error messages, and by default deduplication keys and groups. It wraps any storage, including [`durable_queue_sqlite`](https://pub.dev/packages/durable_queue_sqlite), and the queue works as before.
 
 Tasks often carry personal data: a message to send, an address, a form the user filled in offline. Without this package they are stored as plain JSON, readable by anyone who gets a copy of the database file, for example from a backup or a rooted device.

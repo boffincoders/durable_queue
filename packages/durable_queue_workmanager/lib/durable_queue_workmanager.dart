@@ -1,6 +1,10 @@
-/// Run a `durable_queue` from Workmanager background jobs, without the
-/// background job and the app's foreground queue ever running the same
-/// storage at once.
+/// Run a persistent Flutter task queue from Workmanager background jobs on
+/// Android and iOS.
+///
+/// This is the package for queued background work that should continue
+/// while the app is away. It does not replace Workmanager. The job and the
+/// app share one queue, and a lease keeps them from running that queue at
+/// the same time.
 library;
 
 export 'src/background_drain.dart';

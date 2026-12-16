@@ -1,14 +1,14 @@
 name: durable_queue_connectivity
-description: 'Offline network gate for durable_queue: Flutter tasks wait while the device is offline, without using retries, and sync when the connection returns.'
-version: 1.0.3
+description: 'Offline network gate for Flutter. Queued API requests and sync wait while the device is offline, without using retries, until the connection returns.'
+version: 1.0.4
 repository: https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue_connectivity
 issue_tracker: https://github.com/boffincoders/durable_queue/issues
 topics:
-  - queue
+  - offline-first
   - connectivity
-  - offline
   - retry
-  - background
+  - task-queue
+  - background-tasks
 
 environment:
   sdk: ^3.13.0

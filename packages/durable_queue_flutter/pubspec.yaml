@@ -1,14 +1,14 @@
 name: durable_queue_flutter
-description: 'Flutter integration for durable_queue: start the queue with the app lifecycle, rebuild widgets from tasks, and debug with a queue inspector screen.'
-version: 1.1.1
+description: 'Flutter widgets and app lifecycle for a persistent task queue: start with the app, pause in the background, and rebuild the UI from queued work.'
+version: 1.1.2
 repository: https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue_flutter
 issue_tracker: https://github.com/boffincoders/durable_queue/issues
 topics:
-  - queue
+  - task-queue
+  - offline-first
+  - background-tasks
   - lifecycle
-  - offline
   - retry
-  - background
 
 environment:
   sdk: ^3.13.0
