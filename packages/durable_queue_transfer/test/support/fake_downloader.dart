@@ -94,7 +94,10 @@ final class FakeDownloader implements FileDownloader {
   }
 
   @override
-  Future<bool> pause(DownloadTask task) async {
+  Future<bool> pause(Task task) async {
+    // background_downloader only pauses a download. Record the call either
+    // way, because a download without allowPause is stopped instead.
+    if (task is! DownloadTask) return false;
     pauses.add(task.taskId);
     if (!task.allowPause) return false;
     native.remove(task.taskId);
@@ -108,7 +111,7 @@ final class FakeDownloader implements FileDownloader {
   }
 
   @override
-  Future<bool> resume(DownloadTask task) async {
+  Future<bool> resume(Task task) async {
     resumes.add(task.taskId);
     fakeDatabase.records.remove(task.taskId);
     if (!resumeResult) return false;
