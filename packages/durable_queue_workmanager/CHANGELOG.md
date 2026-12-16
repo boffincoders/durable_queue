@@ -1,7 +1,8 @@
 ## 1.1.3
 
-Documentation only.
-
+* Requires `durable_queue` 1.1.3 or later, which fixes a background drain
+  that could sit idle until its time limit when the app stored a task just
+  as the drain ran out of work.
 * The pub.dev description, topics, and opening of the README say what this
   package is for someone searching for background tasks or a Workmanager
   setup: it runs the persistent queue inside Workmanager jobs. It does
