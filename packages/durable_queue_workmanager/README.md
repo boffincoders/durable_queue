@@ -1,15 +1,23 @@
 # durable_queue_workmanager — Flutter Background Tasks with Workmanager and a Durable Queue
 
-[![pub package](https://img.shields.io/pub/v/durable_queue_workmanager.svg)](https://pub.dev/packages/durable_queue_workmanager)
-[![pub points](https://img.shields.io/pub/points/durable_queue_workmanager.svg)](https://pub.dev/packages/durable_queue_workmanager/score)
-[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_workmanager/)
-[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-d4a012)](https://pub.dev/packages/durable_queue_workmanager)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/boffincoders/durable_queue/main/docs/media/banners/durable_queue_workmanager.webp" alt="durable_queue_workmanager: run a persistent Flutter task queue in Workmanager background jobs, by Boffin Coders" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml"><img src="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI build status"></a>
+  <a href="https://pub.dev/packages/durable_queue_workmanager"><img src="https://img.shields.io/pub/v/durable_queue_workmanager?color=2563eb" alt="pub.dev version"></a>
+  <a href="https://pub.dev/packages/durable_queue_workmanager/score"><img src="https://img.shields.io/pub/points/durable_queue_workmanager?color=d4a012" alt="pub points"></a>
+  <a href="https://pub.dev/packages/durable_queue_workmanager/score"><img src="https://img.shields.io/pub/dm/durable_queue_workmanager?color=10b981" alt="monthly downloads"></a>
+  <a href="https://github.com/boffincoders/durable_queue/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-059669" alt="license: MIT"></a>
+  <a href="https://boffincoders.github.io/durable_queue/packages/durable_queue_workmanager/"><img src="https://img.shields.io/badge/documentation-website-0ea5e9" alt="documentation"></a>
+  <a href="https://pub.dev/packages/durable_queue_workmanager"><img src="https://img.shields.io/badge/platforms-android%20%7C%20ios-0284c7" alt="platforms: android, ios"></a>
+  <a href="https://boffincoders.com"><img src="https://img.shields.io/badge/made%20by-Boffin%20Coders-d4a012" alt="made by Boffin Coders"></a>
+</p>
 
 Run [`durable_queue`](https://pub.dev/packages/durable_queue) tasks in [Workmanager](https://pub.dev/packages/workmanager) background jobs on Android and iOS, so queued work keeps going after the user leaves the app.
 
-If you searched for Flutter background tasks, or for a WorkManager alternative that remembers the work: this runs the persistent queue inside Workmanager. It does not replace Workmanager. Use Workmanager alone when you only need a periodic callback and nothing stored.
+Use it for Flutter background tasks that must remember their work: it runs the persistent queue inside Workmanager. It does not replace Workmanager. Use Workmanager alone when you only need a periodic callback and nothing stored.
 
 The app and the background job open the same queue storage. A small lease makes them take turns: the app runs the queue while it is in the foreground, the background job runs it while the app is away, and a task is never started by both.
 

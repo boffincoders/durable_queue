@@ -4,8 +4,9 @@ Documentation only.
 
 * The pub.dev description and topics name the offline wait for queued API
   requests and sync (`offline-first`, `connectivity`, `retry`,
-  `task-queue`, `background-tasks`). README badges cover CI, pub.dev, the
-  licence, docs, and platforms.
+  `task-queue`, `background-tasks`).
+* README banner, and badges for CI, pub.dev, downloads, the licence, docs,
+  and platforms.
 
 ## 1.0.3
 

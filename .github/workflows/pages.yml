@@ -28,6 +28,11 @@ jobs:
       - run: dart pub get
       # Plain HTML pages, written to website/dist.
       - run: dart run website/build.dart
+      # The README's coverage badge reads coverage.json from the site.
+      - name: Measure the core's test coverage
+        run: |
+          (cd packages/durable_queue && dart test --coverage-path="$RUNNER_TEMP/lcov.info")
+          dart run website/coverage_badge.dart "$RUNNER_TEMP/lcov.info" website/dist/coverage.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

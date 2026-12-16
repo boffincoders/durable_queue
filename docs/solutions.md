@@ -1,10 +1,10 @@
-# Flutter offline queue: the problem you searched for
+# Flutter offline queue: solutions by problem
 
-`durable_queue` is a persistent task queue for Flutter and Dart. People rarely search for that name. They search for the job that failed: an API call, an upload, a form, a sync. This page is those searches, with the package that does the job and a file you can run.
+`durable_queue` is a persistent task queue for Flutter and Dart. Find your problem below: an API call made offline, an upload that was cut off, a form, a sync. Each section names the package that solves it, shows the code, and links a file you can run.
 
 The core stores a task before `enqueue` returns, retries it with backoff, and picks it up again after a crash or a restart. It does not wake a terminated app by itself. Background file transfers use [`durable_queue_transfer`](../packages/durable_queue_transfer/README.md). Work that should run while the app is away uses [`durable_queue_workmanager`](../packages/durable_queue_workmanager/README.md), which runs the same queue inside Workmanager. Tasks run at least once: send the idempotency key so your server can drop a repeat. Details are in [Guarantees](guarantees.md).
 
-| You searched for | Start here |
+| You want | Start here |
 | --- | --- |
 | [Flutter offline API requests](#flutter-offline-api-requests) | Dio + connectivity gate |
 | [Flutter retry failed API calls](#flutter-retry-failed-api-calls) | `RetryPolicy` or Dio retry rules |
@@ -38,8 +38,14 @@ queue.registerHttpRequests(
 await queue.enqueue(
   HttpRequestTask(method: 'POST', url: '/messages', body: {'text': 'hi'}),
   idempotencyKey: messageId,
+  retryPolicy: RetryPolicy.exponential(
+    maxAttempts: 5,
+    initialDelay: const Duration(seconds: 2),
+  ),
 );
 ```
+
+Set the retry policy: without one, a task gets a single attempt, and one 503 fails it.
 
 The full shape, including a second tap and a restart, is the [offline form recipe](cookbook.md#submit-a-form-now-or-when-back-online). A local server that accepts the request after a restart is [`packages/durable_queue_dio/example`](../packages/durable_queue_dio/example/main.dart).
 
@@ -110,6 +116,7 @@ Queue each local change. For a record the user may save many times before the ne
 await queue.enqueue(
   SaveNoteTask(note),
   deduplicationKey: 'note:${note.id}',
+  idempotencyKey: 'note:${note.id}:${note.revision}',
   onDuplicate: DuplicatePolicy.replace,
 );
 ```
@@ -161,7 +168,7 @@ For jobs that must still be there after a restart, use the persistent storage ab
 
 | You mean | Package |
 | --- | --- |
-| The app is open, or a moment ago the user left it, and the queue should pause when Flutter says the app is inactive | [`durable_queue_flutter`](../packages/durable_queue_flutter/README.md): `DurableQueueScope` starts the queue with the app and pauses it in the background |
+| The queue should run while the app is open and pause when the user leaves it | [`durable_queue_flutter`](../packages/durable_queue_flutter/README.md): `DurableQueueScope` starts the queue with the app and pauses it in the background |
 | The app is away, and a Workmanager job should drain the queue | [`durable_queue_workmanager`](../packages/durable_queue_workmanager/README.md). Android runs the job at most every 15 minutes, for up to about 10 minutes. iOS decides when, and gives each run about 30 seconds |
 | A file or an HTTP request should finish after the app is closed | [`durable_queue_transfer`](../packages/durable_queue_transfer/README.md) |
 

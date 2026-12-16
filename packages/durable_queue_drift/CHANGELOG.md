@@ -4,8 +4,9 @@ Documentation only.
 
 * The pub.dev description and topics name this package as drift storage
   for a persistent Flutter task queue (`task-queue`, `offline-first`,
-  `persistence`, `drift`, `retry`). README badges cover CI, pub.dev, the
-  licence, docs, and platforms.
+  `persistence`, `drift`, `retry`).
+* README banner, and badges for CI, pub.dev, downloads, the licence, docs,
+  and platforms.
 
 ## 1.2.1
 

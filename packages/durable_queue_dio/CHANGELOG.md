@@ -2,10 +2,12 @@
 
 Documentation only.
 
-* The pub.dev description, topics, and opening of the README name the
-  searches this package answers: queued Dio requests while offline, and
+* The pub.dev description, topics, and opening of the README name
+  what this package does: queued Dio requests while offline, and
   retries of failed API calls. Topics are `dio`, `retry`, `offline-first`,
   `task-queue`, and `http`.
+* README banner, and badges for CI, pub.dev, downloads, the licence, docs,
+  and platforms.
 
 ## 1.0.2
 

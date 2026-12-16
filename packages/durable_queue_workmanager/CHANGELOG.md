@@ -7,6 +7,8 @@ Documentation only.
   setup: it runs the persistent queue inside Workmanager jobs. It does
   not replace Workmanager. Topics are `workmanager`, `background-tasks`,
   `task-queue`, `offline-first`, and `retry`.
+* README banner, and badges for CI, pub.dev, downloads, the licence, docs,
+  and platforms.
 
 ## 1.1.2
 

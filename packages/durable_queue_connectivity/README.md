@@ -1,11 +1,20 @@
 # durable_queue_connectivity — Offline Network Gate for Flutter Background Sync
 
-[![pub package](https://img.shields.io/pub/v/durable_queue_connectivity.svg)](https://pub.dev/packages/durable_queue_connectivity)
-[![pub points](https://img.shields.io/pub/points/durable_queue_connectivity.svg)](https://pub.dev/packages/durable_queue_connectivity/score)
-[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_connectivity/)
-[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_connectivity)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/boffincoders/durable_queue/main/docs/media/banners/durable_queue_connectivity.webp" alt="durable_queue_connectivity: Flutter tasks that wait while the device is offline, by Boffin Coders" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml"><img src="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI build status"></a>
+  <a href="https://pub.dev/packages/durable_queue_connectivity"><img src="https://img.shields.io/pub/v/durable_queue_connectivity?color=2563eb" alt="pub.dev version"></a>
+  <a href="https://pub.dev/packages/durable_queue_connectivity/score"><img src="https://img.shields.io/pub/points/durable_queue_connectivity?color=d4a012" alt="pub points"></a>
+  <a href="https://pub.dev/packages/durable_queue_connectivity/score"><img src="https://img.shields.io/pub/dm/durable_queue_connectivity?color=10b981" alt="monthly downloads"></a>
+  <a href="https://github.com/boffincoders/durable_queue/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-059669" alt="license: MIT"></a>
+  <a href="https://boffincoders.github.io/durable_queue/packages/durable_queue_connectivity/"><img src="https://img.shields.io/badge/documentation-website-0ea5e9" alt="documentation"></a>
+  <a href="https://pub.dev/packages/durable_queue_connectivity/score"><img src="https://img.shields.io/badge/wasm-compatible-654ff0" alt="WASM compatible"></a>
+  <a href="https://pub.dev/packages/durable_queue_connectivity"><img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20macos%20%7C%20web%20%7C%20windows%20%7C%20linux-0284c7" alt="platforms: android, ios, macos, web, windows, linux"></a>
+  <a href="https://boffincoders.com"><img src="https://img.shields.io/badge/made%20by-Boffin%20Coders-d4a012" alt="made by Boffin Coders"></a>
+</p>
 
 A network gate for [`durable_queue`](https://pub.dev/packages/durable_queue). Tasks that need the network wait while the device is offline, without using attempts, and start as soon as it is back online. Tasks that do not need the network keep running.
 

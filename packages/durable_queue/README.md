@@ -1,22 +1,33 @@
 # durable_queue — Offline-First Task Queue and Workflow Framework for Flutter and Dart
 
-[![pub package](https://img.shields.io/pub/v/durable_queue.svg)](https://pub.dev/packages/durable_queue)
-[![pub points](https://img.shields.io/pub/points/durable_queue.svg)](https://pub.dev/packages/durable_queue/score)
-[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/)
-[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue)
-[![WASM](https://img.shields.io/badge/wasm-compatible-6C4EE3)](https://dart.dev/web/wasm)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/boffincoders/durable_queue/main/docs/media/banners/durable_queue.webp" alt="durable_queue: persistent task queue for Flutter and Dart, with offline requests, retries, workflows, uploads and crash recovery, by Boffin Coders" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml"><img src="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI build status"></a>
+  <a href="https://github.com/boffincoders/durable_queue/actions/workflows/device-tests.yml"><img src="https://github.com/boffincoders/durable_queue/actions/workflows/device-tests.yml/badge.svg?branch=main" alt="device tests: app killed mid-upload on Android and iOS"></a>
+  <a href="https://github.com/boffincoders/durable_queue/actions/workflows/pages.yml"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fboffincoders.github.io%2Fdurable_queue%2Fcoverage.json" alt="code coverage"></a>
+  <a href="https://pub.dev/packages/durable_queue"><img src="https://img.shields.io/pub/v/durable_queue?color=2563eb" alt="pub.dev version"></a>
+  <a href="https://pub.dev/packages/durable_queue/score"><img src="https://img.shields.io/pub/points/durable_queue?color=d4a012" alt="pub points"></a>
+  <a href="https://pub.dev/packages/durable_queue/score"><img src="https://img.shields.io/pub/dm/durable_queue?color=10b981" alt="monthly downloads"></a>
+  <a href="https://github.com/boffincoders/durable_queue/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-059669" alt="license: MIT"></a>
+  <a href="https://boffincoders.github.io/durable_queue/"><img src="https://img.shields.io/badge/documentation-website-0ea5e9" alt="documentation"></a>
+  <a href="https://pub.dev/packages/durable_queue/score"><img src="https://img.shields.io/badge/wasm-compatible-654ff0" alt="WASM compatible"></a>
+  <a href="https://pub.dev/packages/durable_queue"><img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20macos%20%7C%20web%20%7C%20windows%20%7C%20linux-0284c7" alt="platforms: android, ios, macos, web, windows, linux"></a>
+  <a href="https://pub.dev/packages/durable_queue"><img src="https://img.shields.io/badge/storage-sqlite%20%7C%20drift%20%7C%20hive%20%7C%20memory-7c3aed" alt="storage: sqlite, drift, hive, memory"></a>
+  <a href="https://boffincoders.com"><img src="https://img.shields.io/badge/made%20by-Boffin%20Coders-d4a012" alt="made by Boffin Coders"></a>
+</p>
 
 A durable task orchestration and execution framework for Dart and Flutter, designed for offline-first and production-grade applications.
 
-It is the persistent task queue for the jobs Flutter developers search for: offline API requests, retries of failed calls, background uploads, offline form submission, and offline-first sync. Work is stored before `enqueue` returns and survives crashes, restarts, and going offline.
+A persistent task queue for the jobs a Flutter app must not lose: offline API requests, retries of failed calls, background uploads, offline form submission, and offline-first sync. Work is stored before `enqueue` returns and survives crashes, restarts, and going offline.
 
-## Find it by the problem
+## What can it do for you?
 
-Each row is a search, the package that does that job, and a longer page: [Solutions](https://boffincoders.github.io/durable_queue/solutions/).
+The [solutions guide](https://boffincoders.github.io/durable_queue/solutions/) has a section for each of these, with the code and a file you can run.
 
-| You searched for | What to use |
+| You want | What to use |
 | --- | --- |
 | [Flutter offline API requests](https://boffincoders.github.io/durable_queue/solutions/#flutter-offline-api-requests) | [`durable_queue_dio`](https://pub.dev/packages/durable_queue_dio) stores the request. [`durable_queue_connectivity`](https://pub.dev/packages/durable_queue_connectivity) waits while offline without using attempts. |
 | [Flutter retry failed API calls](https://boffincoders.github.io/durable_queue/solutions/#flutter-retry-failed-api-calls) | `RetryPolicy.exponential` on `enqueue`, or Dio retry rules for status codes and `Retry-After`. |
