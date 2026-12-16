@@ -1,7 +1,9 @@
 ## 1.1.3
 
-Documentation only.
-
+* Fix: `drain()` could wait forever, or until its time limit, when another
+  isolate or process stored a task in the same storage just as the queue
+  ran out of work. It now runs that task, and with `waitForScheduled` waits
+  for a scheduled one.
 * The pub.dev description, topics, and the start of the README name the
   jobs it does: offline API requests, retries of failed
   calls, background uploads, offline form submission, and offline-first

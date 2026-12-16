@@ -1805,14 +1805,22 @@ final class DurableQueue {
         () => _storage.getNextReady(now),
         'getNextReady',
       );
-      if (ready != null) return false;
+      if (ready != null) {
+        // Another connection, such as another isolate, stored it after the
+        // worker went idle. Nothing else would wake the worker for it.
+        unawaited(_pump());
+        return false;
+      }
       if (!waitForScheduled) return true;
       final wake = await _retryStorage(
         () => _storage.getNextWakeAt(),
         'getNextWakeAt',
       );
       if (wake == null || _isHeldTime(wake)) return true;
-      return deadline != null && wake.isAfter(deadline);
+      if (deadline != null && wake.isAfter(deadline)) return true;
+      // The same for a later task: make sure the worker wakes for it.
+      _considerWake(wake);
+      return false;
     });
   }
 

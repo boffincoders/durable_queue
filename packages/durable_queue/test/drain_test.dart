@@ -4,6 +4,7 @@ import 'package:durable_queue/durable_queue.dart';
 import 'package:test/test.dart';
 
 import 'support/harness.dart';
+import 'support/probe_storage.dart';
 
 void main() {
   late QueueHarness h;
@@ -209,4 +210,52 @@ void main() {
       expect(result.nextWakeAt, isNotNull);
     },
   );
+
+  group('work stored by another connection as the worker goes idle', () {
+    /// A queue whose storage gets a late task from a second queue, as if
+    /// from another isolate, right after the worker first finds nothing to
+    /// do: the moment between going idle and the drain checking for work.
+    (QueueHarness, List<String>) withLateTask(Duration? delay) {
+      final storage = ProbeStorage();
+      final h = QueueHarness(storage: storage);
+      final other = QueueHarness(storage: storage.inner, clock: h.clock)
+        ..register();
+      // The last thing the worker asks before it goes idle.
+      final lastLook = delay == null ? 'getNextReady' : 'getNextWakeAt';
+      var arrived = false;
+      storage.after = (method, result) async {
+        if (arrived || method != lastLook || result != null) return;
+        arrived = true;
+        await other.queue.enqueue(ValueTask('late'), delay: delay);
+      };
+      final ran = <String>[];
+      h.register(handler: (task, context) async => ran.add(task.value));
+      return (h, ran);
+    }
+
+    test('a ready task runs in the same drain', () async {
+      final (h, ran) = withLateTask(null);
+      await h.queue.enqueue(ValueTask('first'));
+      // No time limit: before the fix this drain never returned.
+      final result = await h.queue.drain().timeout(const Duration(seconds: 5));
+      expect(ran, ['first', 'late']);
+      expect(result.completed, 2);
+      await h.queue.close();
+    });
+
+    test('a later task is waited for with waitForScheduled', () async {
+      // Nothing stored yet: the worker looks once as it starts, finds no
+      // work and no wake time, and goes idle before the drain looks.
+      final (h, ran) = withLateTask(const Duration(minutes: 10));
+      final drained = h.queue.drain(waitForScheduled: true);
+      await pumpEventQueue();
+      expect(ran, isEmpty);
+      h.clock.advance(const Duration(minutes: 10));
+      // Before the fix no timer was set, so this drain never returned.
+      final result = await drained.timeout(const Duration(seconds: 5));
+      expect(ran, ['late']);
+      expect(result.completed, 1);
+      await h.queue.close();
+    });
+  });
 }
