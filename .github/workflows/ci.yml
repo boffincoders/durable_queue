@@ -24,6 +24,11 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: dart analyze --fatal-infos
       - run: dart test
+      # The README says the core compiles to WebAssembly. Check that on
+      # stable, where `dart compile wasm` is current.
+      - name: WASM compile check
+        if: matrix.sdk == 'stable'
+        run: dart compile wasm -o "$RUNNER_TEMP/durable_queue.wasm" tool/wasm_check.dart
       - run: dart pub publish --dry-run
 
   durable_queue_sqlite:

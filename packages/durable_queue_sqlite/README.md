@@ -1,5 +1,13 @@
 # durable_queue_sqlite — SQLite Storage for an Offline Flutter Task Queue
 
+[![pub package](https://img.shields.io/pub/v/durable_queue_sqlite.svg)](https://pub.dev/packages/durable_queue_sqlite)
+[![pub points](https://img.shields.io/pub/points/durable_queue_sqlite.svg)](https://pub.dev/packages/durable_queue_sqlite/score)
+[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_sqlite/)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_sqlite)
+[![web](https://img.shields.io/badge/web-sqlite3.wasm-6C4EE3)](https://boffincoders.github.io/durable_queue/packages/durable_queue_sqlite/#web)
+
 SQLite storage for [`durable_queue`](https://pub.dev/packages/durable_queue) on Android, iOS, macOS, Windows, Linux, and the web. Tasks are written in transactions, so queued work survives the app being closed, killed, or the device restarting, and on the web a page reload or a closed tab.
 
 ```dart
@@ -14,8 +22,8 @@ Everything else (tasks, retries, priorities, dependencies, groups) works exactly
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.2
-  durable_queue_sqlite: ^1.2.1
+  durable_queue: ^1.1.3
+  durable_queue_sqlite: ^1.2.2
 ```
 
 SQLite itself comes from [`package:sqlite3`](https://pub.dev/packages/sqlite3) 3.x, which bundles a compiled SQLite with your app through Dart build hooks. You do not need `sqlite3_flutter_libs`. To use the operating system's SQLite or an encrypted build instead, see the [`sqlite3` hook options](https://github.com/simolus3/sqlite3.dart/blob/main/sqlite3/doc/hook.md).

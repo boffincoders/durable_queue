@@ -1,7 +1,20 @@
-/// Persistent, retryable task execution for Dart and Flutter.
+/// A persistent task queue for Dart and Flutter.
 ///
-/// Tasks run at least once. Persisting a task does not make a terminated
-/// process wake up; call [DurableQueue.start] again on the next launch.
+/// Use it when work must outlive the attempt that failed: offline API
+/// requests, retries of failed calls, background uploads, offline form
+/// submission, and offline-first sync. A task is stored before
+/// [DurableQueue.enqueue] returns. The worker retries it with backoff.
+/// [DurableQueue.start] on the next launch recovers tasks the last process
+/// did not finish.
+///
+/// Tasks run at least once. Storing a task does not wake a terminated
+/// process. Uploads the operating system should finish belong in
+/// `durable_queue_transfer`. Workmanager jobs while the app is away belong
+/// in `durable_queue_workmanager`. Queued Dio requests belong in
+/// `durable_queue_dio`.
+///
+/// The core library has no runtime dependencies. It compiles to
+/// WebAssembly with `dart compile wasm`, which CI checks.
 library;
 
 export 'src/clock/queue_clock.dart';

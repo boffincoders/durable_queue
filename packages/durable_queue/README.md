@@ -1,8 +1,32 @@
 # durable_queue — Offline-First Task Queue and Workflow Framework for Flutter and Dart
 
+[![pub package](https://img.shields.io/pub/v/durable_queue.svg)](https://pub.dev/packages/durable_queue)
+[![pub points](https://img.shields.io/pub/points/durable_queue.svg)](https://pub.dev/packages/durable_queue/score)
+[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue)
+[![WASM](https://img.shields.io/badge/wasm-compatible-6C4EE3)](https://dart.dev/web/wasm)
+
 A durable task orchestration and execution framework for Dart and Flutter, designed for offline-first and production-grade applications.
 
-A durable task queue for Flutter and Dart: persistent, retryable tasks that survive crashes, restarts, and going offline.
+It is the persistent task queue for the jobs Flutter developers search for: offline API requests, retries of failed calls, background uploads, offline form submission, and offline-first sync. Work is stored before `enqueue` returns and survives crashes, restarts, and going offline.
+
+## Find it by the problem
+
+Each row is a search, the package that does that job, and a longer page: [Solutions](https://boffincoders.github.io/durable_queue/solutions/).
+
+| You searched for | What to use |
+| --- | --- |
+| [Flutter offline API requests](https://boffincoders.github.io/durable_queue/solutions/#flutter-offline-api-requests) | [`durable_queue_dio`](https://pub.dev/packages/durable_queue_dio) stores the request. [`durable_queue_connectivity`](https://pub.dev/packages/durable_queue_connectivity) waits while offline without using attempts. |
+| [Flutter retry failed API calls](https://boffincoders.github.io/durable_queue/solutions/#flutter-retry-failed-api-calls) | `RetryPolicy.exponential` on `enqueue`, or Dio retry rules for status codes and `Retry-After`. |
+| [Flutter Dio retry](https://boffincoders.github.io/durable_queue/solutions/#flutter-dio-retry) | [`durable_queue_dio`](https://pub.dev/packages/durable_queue_dio). |
+| [Flutter background file upload](https://boffincoders.github.io/durable_queue/solutions/#flutter-background-file-upload) and [Flutter upload retry](https://boffincoders.github.io/durable_queue/solutions/#flutter-upload-retry) | [`durable_queue_transfer`](https://pub.dev/packages/durable_queue_transfer) hands the file to the OS. The queue retries a failure. |
+| [Flutter offline form submission](https://boffincoders.github.io/durable_queue/solutions/#flutter-offline-form-submission) | One `HttpRequestTask`, a deduplication key, and an idempotency key. |
+| [Flutter offline-first synchronization](https://boffincoders.github.io/durable_queue/solutions/#flutter-offline-first-synchronization) and [Flutter offline data sync](https://boffincoders.github.io/durable_queue/solutions/#flutter-offline-data-sync) | Queue each change. `DuplicatePolicy.replace` keeps the latest edit. The queue is the outbox, not a conflict resolver. |
+| [Flutter persistent task queue](https://boffincoders.github.io/durable_queue/solutions/#flutter-persistent-task-queue) and [Flutter job queue](https://boffincoders.github.io/durable_queue/solutions/#flutter-job-queue) | This package plus [`durable_queue_sqlite`](https://pub.dev/packages/durable_queue_sqlite), drift, or Hive. |
+| [Flutter background tasks](https://boffincoders.github.io/durable_queue/solutions/#flutter-background-tasks) | [`durable_queue_flutter`](https://pub.dev/packages/durable_queue_flutter) pauses with the app. [`durable_queue_workmanager`](https://pub.dev/packages/durable_queue_workmanager) drains the queue from Workmanager while the app is away. |
+| [Flutter WorkManager alternative](https://boffincoders.github.io/durable_queue/solutions/#flutter-workmanager-alternative) | Not a replacement. `durable_queue_workmanager` runs this queue inside Workmanager, with a lease so the app and the job do not run the same tasks. |
 
 ![Demo on an Android phone: photos are queued, the app goes to the home screen, the uploads still reach the server, and the server is told about each one when the app is opened again](https://raw.githubusercontent.com/boffincoders/durable_queue/main/docs/media/durable_queue_demo_android.gif)
 
@@ -68,7 +92,7 @@ The features come in three layers. Most apps need only the first.
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.2
+  durable_queue: ^1.1.3
 ```
 
 ## Packages

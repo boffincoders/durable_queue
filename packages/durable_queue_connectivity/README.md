@@ -1,6 +1,15 @@
 # durable_queue_connectivity — Offline Network Gate for Flutter Background Sync
 
+[![pub package](https://img.shields.io/pub/v/durable_queue_connectivity.svg)](https://pub.dev/packages/durable_queue_connectivity)
+[![pub points](https://img.shields.io/pub/points/durable_queue_connectivity.svg)](https://pub.dev/packages/durable_queue_connectivity/score)
+[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_connectivity/)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_connectivity)
+
 A network gate for [`durable_queue`](https://pub.dev/packages/durable_queue). Tasks that need the network wait while the device is offline, without using attempts, and start as soon as it is back online. Tasks that do not need the network keep running.
+
+Use it for offline API requests and offline data sync: the wait does not spend a retry.
 
 Built on [`connectivity_plus`](https://pub.dev/packages/connectivity_plus), with an optional reachability check against your own server.
 
@@ -8,8 +17,8 @@ Built on [`connectivity_plus`](https://pub.dev/packages/connectivity_plus), with
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.2
-  durable_queue_connectivity: ^1.0.3
+  durable_queue: ^1.1.3
+  durable_queue_connectivity: ^1.0.4
 ```
 
 Requires Flutter, because `connectivity_plus` is a Flutter plugin. Follow its platform notes (for example the Android `ACCESS_NETWORK_STATE` permission, which it adds for you).

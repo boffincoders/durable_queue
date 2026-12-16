@@ -1,3 +1,13 @@
+## 1.1.3
+
+Documentation only.
+
+* The pub.dev description, topics, and opening of the README say what this
+  package is for someone searching for background tasks or a Workmanager
+  setup: it runs the persistent queue inside Workmanager jobs. It does
+  not replace Workmanager. Topics are `workmanager`, `background-tasks`,
+  `task-queue`, `offline-first`, and `retry`.
+
 ## 1.1.2
 
 Documentation only.

@@ -1,14 +1,14 @@
 name: durable_queue_transfer
-description: Uploads, downloads, and HTTP requests for durable_queue that the OS finishes after the app is closed, with the queue's retries and dependencies.
-version: 1.1.1
+description: 'Flutter background file upload and download that the OS finishes after the app is closed, with queue retries and task dependencies.'
+version: 1.1.2
 repository: https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue_transfer
 issue_tracker: https://github.com/boffincoders/durable_queue/issues
 topics:
-  - queue
   - upload
+  - background-tasks
+  - offline-first
+  - retry
   - download
-  - background
-  - offline
 screenshots:
   - description: Photo uploads that finish after the app is closed, shown by the demo app and its test server.
     path: screenshots/demo.webp

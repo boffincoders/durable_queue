@@ -1,5 +1,12 @@
 # durable_queue_hive — Hive Storage for an Offline Flutter Task Queue
 
+[![pub package](https://img.shields.io/pub/v/durable_queue_hive.svg)](https://pub.dev/packages/durable_queue_hive)
+[![pub points](https://img.shields.io/pub/points/durable_queue_hive.svg)](https://pub.dev/packages/durable_queue_hive/score)
+[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_hive/)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_hive)
+
 [Hive](https://pub.dev/packages/hive_ce) storage for [`durable_queue`](https://pub.dev/packages/durable_queue): tasks are kept in a Hive box, so they survive app restarts and crashes. Use it when your app already uses Hive and you do not want a second database. It runs on Android, iOS, macOS, Windows, Linux, and the web (IndexedDB).
 
 It is built on `hive_ce`, the maintained continuation of Hive.

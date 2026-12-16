@@ -1,13 +1,13 @@
 name: durable_queue_workmanager
-description: Run durable_queue tasks in Workmanager background jobs on Android and iOS, with a lease that keeps the app and the background job from running the queue twice.
-version: 1.1.2
+description: 'Run a persistent Flutter task queue inside Workmanager jobs on Android and iOS, so background sync continues while the app is away.'
+version: 1.1.3
 repository: https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue_workmanager
 issue_tracker: https://github.com/boffincoders/durable_queue/issues
 topics:
-  - queue
-  - background
   - workmanager
-  - offline
+  - background-tasks
+  - task-queue
+  - offline-first
   - retry
 
 environment:

@@ -1,4 +1,6 @@
-/// Dio integration for `durable_queue`.
+/// Queue Dio requests for Flutter and retry the API calls that fail.
+///
+/// A request can be stored and sent later, including after a restart.
 ///
 /// * [DioRetryRules]: which Dio errors to retry, and `Retry-After` delays.
 /// * [DurableQueueDioContext]: cancel tokens and idempotency headers for a

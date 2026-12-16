@@ -16,11 +16,12 @@ abstract final class Site {
       'durable_queue: offline-first task queue and workflow framework for '
       'Flutter and Dart';
   static const description =
-      'durable_queue is a durable task queue and workflow framework for '
-      'Flutter and Dart. Tasks are stored before enqueue returns, retried with '
-      'backoff across restarts and crashes, wait for the network, run in '
-      'Workmanager background jobs, and can hand uploads and HTTP requests to '
-      'the operating system so they finish after the app is closed.';
+      'durable_queue is a persistent task queue for Flutter and Dart. It '
+      'queues offline API requests, retries failed calls, keeps background '
+      'uploads and offline form submissions, and syncs after restarts and '
+      'crashes. Tasks are stored before enqueue returns, can wait for the '
+      'network, run in Workmanager jobs, and can be handed to the operating '
+      'system so they finish after the app is closed.';
   static const url = 'https://boffincoders.github.io/durable_queue/';
   static const basePath = '/durable_queue/';
   static const repo = 'https://github.com/boffincoders/durable_queue';
@@ -111,9 +112,9 @@ const packages = [
         'durable_queue: offline-first task queue and workflow framework for '
         'Flutter and Dart',
     metaDescription:
-        'A durable task orchestration and execution framework for Dart and '
-        'Flutter: an offline-first task queue with retries, workflows, crash '
-        'recovery, and background work.',
+        'Persistent Flutter task queue for offline API requests, failed-call '
+        'retries, background uploads, and sync that survives crashes and '
+        'restarts.',
   ),
   Package(
     'durable_queue_sqlite',
@@ -122,24 +123,27 @@ const packages = [
     metaTitle:
         'durable_queue_sqlite: SQLite storage for a Flutter offline queue',
     metaDescription:
-        'SQLite storage for durable_queue: an offline Flutter task queue that '
-        'survives app restarts and crashes, on Android, iOS, desktop, and web.',
+        'SQLite storage for a persistent Flutter task queue. Offline API '
+        'requests, uploads, and sync survive restarts and crashes, on mobile, '
+        'desktop, and web.',
   ),
   Package(
     'durable_queue_hive',
     'Hive storage on hive_ce, for apps that already use Hive.',
     metaTitle: 'durable_queue_hive: Hive storage for a Flutter offline queue',
     metaDescription:
-        'Hive (hive_ce) storage for durable_queue: an offline Flutter task '
-        'queue that survives app restarts and crashes.',
+        'Hive storage for a persistent Flutter task queue. Offline requests, '
+        'uploads, and sync survive app restarts and crashes, on mobile, '
+        'desktop, and web.',
   ),
   Package(
     'durable_queue_drift',
     'drift storage, inside the drift database your app already has.',
     metaTitle: 'durable_queue_drift: drift storage for a Flutter offline queue',
     metaDescription:
-        'Drift database storage for durable_queue: keep an offline Flutter task '
-        'queue in the drift database your app already has.',
+        'Drift storage for a persistent Flutter task queue. Keep offline API '
+        'requests, uploads, and sync in the drift database your app already '
+        'has.',
   ),
   Package(
     'durable_queue_encryption',
@@ -148,8 +152,8 @@ const packages = [
     metaTitle:
         'durable_queue_encryption: encrypted storage for Flutter task queues',
     metaDescription:
-        'AES-256-GCM encryption at rest for durable_queue: encrypts Flutter task '
-        'queue payloads and errors in SQLite, drift, or any storage.',
+        'AES-256-GCM encryption at rest for a Flutter task queue. Encrypts '
+        'offline form payloads, API request bodies, and errors in any storage.',
   ),
   Package(
     'durable_queue_dio',
@@ -158,8 +162,9 @@ const packages = [
     metaTitle:
         'durable_queue_dio: offline Dio requests with retries for Flutter',
     metaDescription:
-        'Offline Dio requests for Flutter: queued HTTP requests with retry '
-        'rules, Retry-After, idempotency keys, and per-host rate limits.',
+        'Queue Flutter Dio requests while offline and retry failed API calls, '
+        'with Retry-After, idempotency keys, and requests that survive '
+        'restarts.',
   ),
   Package(
     'durable_queue_flutter',
@@ -168,9 +173,9 @@ const packages = [
     flutter: true,
     metaTitle: 'durable_queue_flutter: Flutter widgets, lifecycle, and queue inspector',
     metaDescription:
-        'Flutter integration for durable_queue: start the queue with the app '
-        'lifecycle, rebuild widgets from tasks, and debug with a queue '
-        'inspector screen.',
+        'Flutter widgets and app lifecycle for a persistent task queue: start '
+        'with the app, pause in the background, and rebuild the UI from queued '
+        'work.',
   ),
   Package(
     'durable_queue_connectivity',
@@ -180,9 +185,9 @@ const packages = [
     metaTitle:
         'durable_queue_connectivity: Flutter offline sync with a network gate',
     metaDescription:
-        'A network gate for durable_queue, for Flutter offline sync: tasks '
-        'that need the network wait while the device is offline, without '
-        'using attempts, and start as soon as it is back online.',
+        'Offline network gate for Flutter. Queued API requests and sync wait '
+        'while the device is offline, without using retries, until the '
+        'connection returns.',
   ),
   Package(
     'durable_queue_transfer',
@@ -193,8 +198,8 @@ const packages = [
         'durable_queue_transfer: Flutter background upload and download that '
         'survive closing the app',
     metaDescription:
-        'Flutter background uploads and downloads for durable_queue that keep '
-        'going after the user minimises or closes the app.',
+        'Flutter background file upload and download that the OS finishes '
+        'after the app is closed, with queue retries and task dependencies.',
   ),
   Package(
     'durable_queue_workmanager',
@@ -204,9 +209,8 @@ const packages = [
         'durable_queue_workmanager: Flutter Workmanager background tasks with '
         'a persistent queue',
     metaDescription:
-        'Run durable_queue tasks in Flutter Workmanager background jobs on '
-        'Android and iOS, so queued background tasks keep going after the user '
-        'leaves the app.',
+        'Run a persistent Flutter task queue inside Workmanager jobs on '
+        'Android and iOS, so background sync continues while the app is away.',
   ),
 ];
 
@@ -266,6 +270,18 @@ final docPages = [
     title: 'Cookbook',
   ),
   DocPage(
+    'docs/solutions.md',
+    'solutions/',
+    section: 'Start here',
+    title: 'Solutions',
+    metaTitle:
+        'Flutter offline API requests, retries, background uploads, and sync',
+    metaDescription:
+        'How to queue Flutter API requests offline, retry failed calls, '
+        'upload files in the background, submit forms offline, and sync '
+        'with a persistent task queue.',
+  ),
+  DocPage(
     'docs/guarantees.md',
     'guarantees/',
     section: 'Trust',
@@ -313,6 +329,7 @@ const topNav = [
   ('guide/', 'Guide'),
   ('packages/', 'Packages'),
   ('cookbook/', 'Cookbook'),
+  ('solutions/', 'Solutions'),
   ('guarantees/', 'Guarantees'),
   ('benchmarks/', 'Benchmarks'),
 ];
@@ -396,7 +413,44 @@ const faq = [
     q: 'Does durable_queue need Flutter?',
     a:
         'No. The core package, <code>durable_queue</code>, is pure Dart with no runtime '
-        'dependencies, and runs on Android, iOS, the web and desktop. The Flutter packages '
+        'dependencies, and runs on Android, iOS, the web and desktop. It compiles to '
+        'WebAssembly with <code>dart compile wasm</code>. The Flutter packages '
         'add app lifecycle and widgets, connectivity, background transfers and Workmanager.',
+  ),
+  (
+    q: 'How do I retry a failed API call in Flutter?',
+    a:
+        'Enqueue it with <code>durable_queue_dio</code>\'s <code>HttpRequestTask</code> and '
+        '<code>retryPolicy: RetryPolicy.exponential(...)</code>. With SQLite, drift, or Hive '
+        'the request is stored before <code>enqueue</code> returns, so retries continue after '
+        'a restart. <code>DioRetryRules</code> chooses which HTTP errors are worth another try '
+        'and honours <code>Retry-After</code>. Waiting for the network uses a connectivity gate '
+        'and does not spend attempts.',
+  ),
+  (
+    q: 'How do I submit a Flutter form while the device is offline?',
+    a:
+        'Store the answers as an <code>HttpRequestTask</code> before the submit function returns, '
+        'as the offline-form recipe does. A connectivity gate holds it without using an attempt. '
+        'A deduplication key makes a second tap return the same task. The idempotency key is sent '
+        'as <code>Idempotency-Key</code>, so the server can drop a repeat after a crash.',
+  ),
+  (
+    q: 'How do I sync data offline-first in Flutter?',
+    a:
+        'Queue each local change. <code>onDuplicate: DuplicatePolicy.replace</code> keeps only the '
+        'latest save of a record. The connectivity gate waits while offline, and a rate limit '
+        'holds the queue under an API cap. durable_queue is the outbox, the write path next to '
+        'your database. It does not merge conflicting edits: a handler that sees HTTP 409 or 412 '
+        'decides what to do.',
+  ),
+  (
+    q: 'Is durable_queue a WorkManager alternative?',
+    a:
+        'No. <code>durable_queue_workmanager</code> runs this persistent queue inside Workmanager '
+        'jobs on Android and iOS, with a lease so the app and the job do not run the same tasks. '
+        'Use Workmanager alone for a periodic callback with nothing to store. Large uploads belong '
+        'in <code>durable_queue_transfer</code>, which hands them to the operating system. Android '
+        'runs these jobs at most every 15 minutes; iOS decides when and gives each about 30 seconds.',
   ),
 ];

@@ -385,6 +385,7 @@ String _structuredData(String file, String fullTitle, String description) {
       'programmingLanguage': 'Dart',
       'runtimePlatform': 'Dart, Flutter',
       'license': 'https://opensource.org/licenses/MIT',
+      'keywords': 'Flutter offline API requests, Flutter background tasks, retry failed API calls, offline-first synchronization, persistent task queue, upload retry, background file upload, offline form submission, job queue, Workmanager, Dio retry, offline data sync',
       'version': _version('packages/durable_queue'),
       'author': orgRef,
       'maintainer': orgRef,
@@ -682,6 +683,23 @@ $quickStart
 </section>
 
 <section class="home-section">
+<h2>If you searched for one of these</h2>
+<p class="lead">Most people arrive with a problem, not with the name durable_queue. Each row is something the packages already do.</p>
+${_table(['You searched for', 'What to use'], [
+          ['<a href="./solutions/#flutter-offline-api-requests">Flutter offline API requests</a>', 'Store the HTTP call with Dio. Wait offline without using a retry attempt.'],
+          ['<a href="./solutions/#flutter-retry-failed-api-calls">Retry failed API calls</a>', '<code>RetryPolicy.exponential</code>, or Dio rules and <code>Retry-After</code>.'],
+          ['<a href="./solutions/#flutter-dio-retry">Flutter Dio retry</a>', '<code>durable_queue_dio</code> queues the request and retries the failures worth retrying.'],
+          ['<a href="./solutions/#flutter-background-file-upload">Background file upload</a> and <a href="./solutions/#flutter-upload-retry">upload retry</a>', '<code>durable_queue_transfer</code> hands the file to the OS. The queue retries a failure.'],
+          ['<a href="./solutions/#flutter-offline-form-submission">Offline form submission</a>', 'One stored request, a deduplication key, and an idempotency key.'],
+          ['<a href="./solutions/#flutter-offline-first-synchronization">Offline-first sync</a> and <a href="./solutions/#flutter-offline-data-sync">offline data sync</a>', 'Queue each change. <code>DuplicatePolicy.replace</code> keeps the latest edit. The queue is the outbox, not a conflict resolver.'],
+          ['<a href="./solutions/#flutter-persistent-task-queue">Persistent task queue</a> and <a href="./solutions/#flutter-job-queue">job queue</a>', 'The core plus SQLite, drift, or Hive.'],
+          ['<a href="./solutions/#flutter-background-tasks">Background tasks</a>', 'Pause with the app, drain from Workmanager, or hand a file to the OS. They are different.'],
+          ['<a href="./solutions/#flutter-workmanager-alternative">WorkManager alternative</a>', 'Not a replacement. The Workmanager package runs this queue inside Workmanager jobs.'],
+        ])}
+<p style="text-align:center"><a href="./solutions/">Read the solutions, with the code →</a></p>
+</section>
+
+<section class="home-section">
 <h2>Proof, not promises</h2>
 <p class="lead">Every claim is tested, and the results are public.</p>
 ${_table(['Where', 'What the test does', 'Result'], [
@@ -852,6 +870,20 @@ ${packages.map((p) => '  - [${p.name}](${Site.url}${p.url}) ${_version(p.dir)}${
 - Encrypt queued data at rest: durable_queue_encryption.
 - Show and debug the queue in the app: durable_queue_flutter's `QueueInspector`.
 
+## Problems developers search for
+
+One page, with the package and a runnable file for each: ${Site.url}solutions/
+
+- Flutter offline API requests: durable_queue_dio stores the request; durable_queue_connectivity waits while offline without using attempts.
+- Flutter retry failed API calls: RetryPolicy.exponential, or DioRetryRules and Retry-After. A 4xx that will never succeed should fail at once.
+- Flutter Dio retry: durable_queue_dio. Keep access tokens off the stored request; read them when the handler runs.
+- Flutter background file upload and upload retry: durable_queue_transfer hands the file to the operating system. The queue retries a failure. A force-quit on iOS cancels in-flight transfers; the queue sends them again on the next launch.
+- Flutter offline form submission: one HttpRequestTask, a deduplication key, and an idempotency key. The recipe is examples/cookbook/lib/offline_form.dart.
+- Flutter offline-first synchronization and offline data sync: queue each change; DuplicatePolicy.replace keeps the latest edit of a record. The queue is the outbox next to a database. It does not merge conflicting server edits.
+- Flutter persistent task queue and job queue: the core plus SQLite, drift, or Hive. MemoryQueueStorage is for work that may vanish with the process.
+- Flutter background tasks: durable_queue_flutter pauses the queue when the app is inactive; durable_queue_workmanager drains it from a Workmanager job while the app is away; durable_queue_transfer finishes a file after the app is closed.
+- Flutter WorkManager alternative: not a replacement. durable_queue_workmanager runs this queue inside Workmanager, with a lease so the app and the job do not run the same tasks. Use Workmanager alone for a periodic callback with nothing stored. Android runs those jobs at most every 15 minutes; iOS decides when and gives each about 30 seconds.
+
 ## When another package fits better
 
 - Only scheduling a periodic background job, with no queue of work: workmanager alone.
@@ -879,6 +911,7 @@ ${faq.map((f) => '### ${f.q}\n\n${_text(f.a.replaceAll('<code>', '`').replaceAll
 
 - [Overview](${Site.url}): what the queue does, quick start, how the packages fit together
 - [Guide](${Site.url}guide/): tasks, handlers, retries and backoff, priorities, dependencies, rate limits, events, recovery
+- [Solutions](${Site.url}solutions/): offline API requests, retries, background uploads, offline forms, sync, and Workmanager, by the words developers search for
 - [Cookbook](${Site.url}cookbook/): offline forms, ordered chat messages, upload then notify, rate-limited sync, background jobs, progress in the UI, testing
 - [Guarantees](${Site.url}guarantees/): what is promised, what is not, and how it is tested
 - [Benchmarks](${Site.url}benchmarks/): cost of storing, running and recovering tasks with each storage

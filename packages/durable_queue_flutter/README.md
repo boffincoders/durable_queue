@@ -1,13 +1,20 @@
 # durable_queue_flutter — Flutter Widgets, App Lifecycle, and Queue Inspector
 
+[![pub package](https://img.shields.io/pub/v/durable_queue_flutter.svg)](https://pub.dev/packages/durable_queue_flutter)
+[![pub points](https://img.shields.io/pub/points/durable_queue_flutter.svg)](https://pub.dev/packages/durable_queue_flutter/score)
+[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_flutter/)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_flutter)
+
 Flutter integration for [`durable_queue`](https://pub.dev/packages/durable_queue): start the queue with the app, pause it while the app is in the background, and rebuild widgets from stored tasks.
 
 ## Install
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.2
-  durable_queue_flutter: ^1.1.1
+  durable_queue: ^1.1.3
+  durable_queue_flutter: ^1.1.2
 ```
 
 Requires Flutter 3.13 or later.

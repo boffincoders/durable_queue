@@ -1,15 +1,24 @@
 # durable_queue_dio — Offline Dio Requests with Retries and Idempotency for Flutter
 
+[![pub package](https://img.shields.io/pub/v/durable_queue_dio.svg)](https://pub.dev/packages/durable_queue_dio)
+[![pub points](https://img.shields.io/pub/points/durable_queue_dio.svg)](https://pub.dev/packages/durable_queue_dio/score)
+[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_dio/)
+[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_dio)
+
 [Dio](https://pub.dev/packages/dio) integration for [`durable_queue`](https://pub.dev/packages/durable_queue): retry the HTTP failures worth retrying, wait as long as the server asks, send idempotency keys, cancel requests in flight, and queue plain HTTP requests that survive app restarts.
+
+If you searched for a Flutter Dio retry, or for retrying a failed API call after a restart, this is the package. The runnable example is [`example/main.dart`](example/main.dart).
 
 ## Install
 
 ```yaml
 dependencies:
   dio: ^5.11.1
-  durable_queue: ^1.1.2
-  durable_queue_dio: ^1.0.2
-  durable_queue_sqlite: ^1.2.1 # optional: keep requests across restarts
+  durable_queue: ^1.1.3
+  durable_queue_dio: ^1.0.3
+  durable_queue_sqlite: ^1.2.2 # optional: keep requests across restarts
 ```
 
 ## Queue an HTTP request

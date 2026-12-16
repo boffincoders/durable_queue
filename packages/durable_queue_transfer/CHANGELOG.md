@@ -1,3 +1,11 @@
+## 1.1.2
+
+Documentation only.
+
+* The pub.dev description, topics, and opening of the README name
+  background file upload and upload retry. Topics are `upload`,
+  `background-tasks`, `offline-first`, `retry`, and `download`.
+
 ## 1.1.1
 
 Documentation only.

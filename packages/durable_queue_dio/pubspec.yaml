@@ -1,14 +1,14 @@
 name: durable_queue_dio
-description: 'Offline Dio requests for Flutter with durable_queue: queued HTTP requests, retry rules, Retry-After, idempotency keys, and per-host rate limits.'
-version: 1.0.2
+description: 'Queue Flutter Dio requests while offline and retry failed API calls, with Retry-After, idempotency keys, and requests that survive restarts.'
+version: 1.0.3
 repository: https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue_dio
 issue_tracker: https://github.com/boffincoders/durable_queue/issues
 topics:
-  - queue
   - dio
-  - http
   - retry
-  - offline
+  - offline-first
+  - task-queue
+  - http
 
 environment:
   sdk: ^3.13.0

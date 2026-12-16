@@ -1,4 +1,7 @@
-/// Encryption at rest for `durable_queue`.
+/// Encryption at rest for a Flutter or Dart task queue.
+///
+/// Encrypts offline form payloads, API request bodies, and error messages
+/// before they are written.
 ///
 /// * [EncryptedQueueStorage]: wraps any `QueueStorage` and encrypts task
 ///   payloads, error messages, and (by default) deduplication keys and

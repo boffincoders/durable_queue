@@ -1,4 +1,6 @@
-/// drift storage for durable_queue: keeps tasks in tables inside the app's
+/// Drift storage for a persistent Flutter or Dart task queue.
+///
+/// Keeps offline API requests, uploads, and sync in tables inside the app's
 /// own drift database.
 library;
 
