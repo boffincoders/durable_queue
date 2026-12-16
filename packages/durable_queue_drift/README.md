@@ -1,11 +1,21 @@
 # durable_queue_drift — Drift Database Storage for an Offline Flutter Task Queue
 
-[![pub package](https://img.shields.io/pub/v/durable_queue_drift.svg)](https://pub.dev/packages/durable_queue_drift)
-[![pub points](https://img.shields.io/pub/points/durable_queue_drift.svg)](https://pub.dev/packages/durable_queue_drift/score)
-[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_drift/)
-[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_drift)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/boffincoders/durable_queue/main/docs/media/banners/durable_queue_drift.webp" alt="durable_queue_drift: a Flutter task queue stored in your drift database, by Boffin Coders" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml"><img src="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI build status"></a>
+  <a href="https://pub.dev/packages/durable_queue_drift"><img src="https://img.shields.io/pub/v/durable_queue_drift?color=2563eb" alt="pub.dev version"></a>
+  <a href="https://pub.dev/packages/durable_queue_drift/score"><img src="https://img.shields.io/pub/points/durable_queue_drift?color=d4a012" alt="pub points"></a>
+  <a href="https://pub.dev/packages/durable_queue_drift/score"><img src="https://img.shields.io/pub/dm/durable_queue_drift?color=10b981" alt="monthly downloads"></a>
+  <a href="https://github.com/boffincoders/durable_queue/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-059669" alt="license: MIT"></a>
+  <a href="https://boffincoders.github.io/durable_queue/packages/durable_queue_drift/"><img src="https://img.shields.io/badge/documentation-website-0ea5e9" alt="documentation"></a>
+  <a href="https://pub.dev/packages/durable_queue_drift/score"><img src="https://img.shields.io/badge/wasm-compatible-654ff0" alt="WASM compatible"></a>
+  <a href="https://pub.dev/packages/durable_queue_drift"><img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20macos%20%7C%20web%20%7C%20windows%20%7C%20linux-0284c7" alt="platforms: android, ios, macos, web, windows, linux"></a>
+  <a href="https://pub.dev/packages/durable_queue_drift"><img src="https://img.shields.io/badge/storage-drift-7c3aed" alt="storage: drift"></a>
+  <a href="https://boffincoders.com"><img src="https://img.shields.io/badge/made%20by-Boffin%20Coders-d4a012" alt="made by Boffin Coders"></a>
+</p>
 
 [drift](https://pub.dev/packages/drift) storage for [`durable_queue`](https://pub.dev/packages/durable_queue): queued tasks are kept in your app's own drift database, so they survive app restarts and crashes without a second database file. Use it when your app already uses drift.
 

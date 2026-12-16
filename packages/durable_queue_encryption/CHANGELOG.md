@@ -3,8 +3,9 @@
 Documentation only.
 
 * The pub.dev description and topics say this package encrypts offline
-  form payloads and API request bodies at rest. README badges cover CI,
-  pub.dev, the licence, docs, and platforms.
+  form payloads and API request bodies at rest.
+* README banner, and badges for CI, pub.dev, downloads, the licence, docs,
+  and platforms.
 
 ## 1.1.2
 

@@ -1,15 +1,25 @@
 # durable_queue_transfer — Flutter Background Uploads, Downloads, and HTTP Requests
 
-[![pub package](https://img.shields.io/pub/v/durable_queue_transfer.svg)](https://pub.dev/packages/durable_queue_transfer)
-[![pub points](https://img.shields.io/pub/points/durable_queue_transfer.svg)](https://pub.dev/packages/durable_queue_transfer/score)
-[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_transfer/)
-[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_transfer)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/boffincoders/durable_queue/main/docs/media/banners/durable_queue_transfer.webp" alt="durable_queue_transfer: Flutter background uploads, downloads and HTTP requests that finish after the app is closed, by Boffin Coders" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml"><img src="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI build status"></a>
+  <a href="https://github.com/boffincoders/durable_queue/actions/workflows/device-tests.yml"><img src="https://github.com/boffincoders/durable_queue/actions/workflows/device-tests.yml/badge.svg?branch=main" alt="device tests: app killed mid-upload on Android and iOS"></a>
+  <a href="https://pub.dev/packages/durable_queue_transfer"><img src="https://img.shields.io/pub/v/durable_queue_transfer?color=2563eb" alt="pub.dev version"></a>
+  <a href="https://pub.dev/packages/durable_queue_transfer/score"><img src="https://img.shields.io/pub/points/durable_queue_transfer?color=d4a012" alt="pub points"></a>
+  <a href="https://pub.dev/packages/durable_queue_transfer/score"><img src="https://img.shields.io/pub/dm/durable_queue_transfer?color=10b981" alt="monthly downloads"></a>
+  <a href="https://github.com/boffincoders/durable_queue/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-059669" alt="license: MIT"></a>
+  <a href="https://boffincoders.github.io/durable_queue/packages/durable_queue_transfer/"><img src="https://img.shields.io/badge/documentation-website-0ea5e9" alt="documentation"></a>
+  <a href="https://pub.dev/packages/durable_queue_transfer"><img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20macos%20%7C%20windows%20%7C%20linux-0284c7" alt="platforms: android, ios, macos, windows, linux"></a>
+  <a href="https://pub.dev/packages/durable_queue_transfer"><img src="https://img.shields.io/badge/transfers-uploads%20%7C%20downloads%20%7C%20http%20requests-7c3aed" alt="transfers: uploads, downloads, http requests"></a>
+  <a href="https://boffincoders.com"><img src="https://img.shields.io/badge/made%20by-Boffin%20Coders-d4a012" alt="made by Boffin Coders"></a>
+</p>
 
 Uploads, downloads, and plain HTTP requests for [`durable_queue`](https://pub.dev/packages/durable_queue) that keep going after the user minimises or closes the app.
 
-If you searched for a Flutter background file upload, or an upload retry that continues after the app is closed, start here. Mobile is where the operating system keeps the transfer going. Desktop runs the same API, and the transfer stops with the app.
+Use it for background file uploads in Flutter, with upload retries that continue after the app is closed. Mobile is where the operating system keeps the transfer going. Desktop runs the same API, and the transfer stops with the app.
 
 ![Demo on an Android phone: photos are queued, the app goes to the home screen, the uploads still reach the server, and the server is told about each one when the app is opened again](https://raw.githubusercontent.com/boffincoders/durable_queue/main/docs/media/durable_queue_demo_android.gif)
 

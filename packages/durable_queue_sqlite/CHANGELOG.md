@@ -4,8 +4,9 @@ Documentation only.
 
 * The pub.dev description and topics name this package as persistent
   storage for a Flutter task queue (`task-queue`, `offline-first`,
-  `persistence`, `sqlite`, `retry`). README badges cover CI, pub.dev,
-  the licence, docs, platforms, and web SQLite via `sqlite3.wasm`.
+  `persistence`, `sqlite`, `retry`).
+* README banner, and badges for CI, pub.dev, downloads, the licence, docs,
+  and platforms.
 
 ## 1.2.1
 

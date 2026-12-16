@@ -1,12 +1,21 @@
 # durable_queue_sqlite — SQLite Storage for an Offline Flutter Task Queue
 
-[![pub package](https://img.shields.io/pub/v/durable_queue_sqlite.svg)](https://pub.dev/packages/durable_queue_sqlite)
-[![pub points](https://img.shields.io/pub/points/durable_queue_sqlite.svg)](https://pub.dev/packages/durable_queue_sqlite/score)
-[![CI](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg)](https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-d4a012.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-website-d4a012.svg)](https://boffincoders.github.io/durable_queue/packages/durable_queue_sqlite/)
-[![platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20desktop-d4a012)](https://pub.dev/packages/durable_queue_sqlite)
-[![web](https://img.shields.io/badge/web-sqlite3.wasm-6C4EE3)](https://boffincoders.github.io/durable_queue/packages/durable_queue_sqlite/#web)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/boffincoders/durable_queue/main/docs/media/banners/durable_queue_sqlite.webp" alt="durable_queue_sqlite: SQLite storage for a Flutter task queue, by Boffin Coders" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml"><img src="https://github.com/boffincoders/durable_queue/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI build status"></a>
+  <a href="https://pub.dev/packages/durable_queue_sqlite"><img src="https://img.shields.io/pub/v/durable_queue_sqlite?color=2563eb" alt="pub.dev version"></a>
+  <a href="https://pub.dev/packages/durable_queue_sqlite/score"><img src="https://img.shields.io/pub/points/durable_queue_sqlite?color=d4a012" alt="pub points"></a>
+  <a href="https://pub.dev/packages/durable_queue_sqlite/score"><img src="https://img.shields.io/pub/dm/durable_queue_sqlite?color=10b981" alt="monthly downloads"></a>
+  <a href="https://github.com/boffincoders/durable_queue/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-059669" alt="license: MIT"></a>
+  <a href="https://boffincoders.github.io/durable_queue/packages/durable_queue_sqlite/"><img src="https://img.shields.io/badge/documentation-website-0ea5e9" alt="documentation"></a>
+  <a href="https://pub.dev/packages/durable_queue_sqlite/score"><img src="https://img.shields.io/badge/wasm-compatible-654ff0" alt="WASM compatible"></a>
+  <a href="https://pub.dev/packages/durable_queue_sqlite"><img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20macos%20%7C%20web%20%7C%20windows%20%7C%20linux-0284c7" alt="platforms: android, ios, macos, web, windows, linux"></a>
+  <a href="https://pub.dev/packages/durable_queue_sqlite"><img src="https://img.shields.io/badge/storage-sqlite-7c3aed" alt="storage: sqlite"></a>
+  <a href="https://boffincoders.com"><img src="https://img.shields.io/badge/made%20by-Boffin%20Coders-d4a012" alt="made by Boffin Coders"></a>
+</p>
 
 SQLite storage for [`durable_queue`](https://pub.dev/packages/durable_queue) on Android, iOS, macOS, Windows, Linux, and the web. Tasks are written in transactions, so queued work survives the app being closed, killed, or the device restarting, and on the web a page reload or a closed tab.
 

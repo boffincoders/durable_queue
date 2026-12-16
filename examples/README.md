@@ -1,6 +1,6 @@
 # Examples
 
-Runnable apps and recipes for the jobs developers search for. The map from each search to a package is the [solutions guide](../docs/solutions.md).
+Runnable apps and recipes. The [solutions guide](../docs/solutions.md) says which package solves which problem.
 
 CI analyses the cookbook recipes on every push, against the packages in this repository. The demo app is killed mid-upload on an Android emulator and an iOS simulator by the device-test workflow.
 

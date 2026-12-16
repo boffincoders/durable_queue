@@ -198,8 +198,9 @@ const packages = [
         'durable_queue_transfer: Flutter background upload and download that '
         'survive closing the app',
     metaDescription:
-        'Flutter background file upload and download that the OS finishes '
-        'after the app is closed, with queue retries and task dependencies.',
+        'Flutter background file upload, download, and HTTP requests that the '
+        'OS finishes after the app is closed, with queue retries and task '
+        'dependencies.',
   ),
   Package(
     'durable_queue_workmanager',

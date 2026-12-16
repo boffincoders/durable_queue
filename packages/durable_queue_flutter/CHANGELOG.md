@@ -4,8 +4,9 @@ Documentation only.
 
 * The pub.dev description and topics name the Flutter lifecycle and
   background-task integration (`task-queue`, `offline-first`,
-  `background-tasks`, `lifecycle`, `retry`). README badges cover CI,
-  pub.dev, the licence, docs, and platforms.
+  `background-tasks`, `lifecycle`, `retry`).
+* README banner, and badges for CI, pub.dev, downloads, the licence, docs,
+  and platforms.
 
 ## 1.1.1
 
