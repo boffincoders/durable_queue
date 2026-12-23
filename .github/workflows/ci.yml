@@ -185,8 +185,11 @@ jobs:
     # Every macOS check in one job per Dart version. GitHub has few macOS
     # machines: with a job per package, some waited until GitHub gave up. A
     # package that fails does not stop the ones after it.
+    #
+    # Intel, because GitHub is short of Apple silicon machines
+    # (macos-latest) and cancelled jobs that waited 15 minutes for one.
     name: macOS packages (Dart ${{ matrix.sdk }})
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 30
     strategy:
       fail-fast: false
