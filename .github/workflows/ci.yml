@@ -202,19 +202,32 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: get
         run: dart pub get
+      # One step each, with a time limit, so a hang shows where it is.
       - name: durable_queue_sqlite
         if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        timeout-minutes: 8
         working-directory: packages/durable_queue_sqlite
         run: |
           dart format --output=none --set-exit-if-changed .
           dart analyze --fatal-infos
           dart test
           dart run example/main.dart
-          dart run tool/crash_test.dart --tasks 1000 --concurrency 8 --seed ${{ github.run_number }}
-          dart run tool/soak_test.dart --minutes 1 --concurrency 8 --seed ${{ github.run_number }}
           dart pub publish --dry-run
+      - name: durable_queue_sqlite crash test
+        if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        timeout-minutes: 8
+        working-directory: packages/durable_queue_sqlite
+        run: |
+          dart run tool/crash_test.dart --tasks 1000 --concurrency 8 --seed ${{ github.run_number }}
+      - name: durable_queue_sqlite soak test
+        if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        timeout-minutes: 8
+        working-directory: packages/durable_queue_sqlite
+        run: |
+          dart run tool/soak_test.dart --minutes 1 --concurrency 8 --seed ${{ github.run_number }}
       - name: durable_queue_dio
         if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        timeout-minutes: 8
         working-directory: packages/durable_queue_dio
         run: |
           dart format --output=none --set-exit-if-changed .
@@ -224,6 +237,7 @@ jobs:
           dart pub publish --dry-run
       - name: durable_queue_encryption
         if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        timeout-minutes: 8
         working-directory: packages/durable_queue_encryption
         run: |
           dart format --output=none --set-exit-if-changed .
@@ -233,6 +247,7 @@ jobs:
           dart pub publish --dry-run
       - name: durable_queue_hive
         if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        timeout-minutes: 8
         working-directory: packages/durable_queue_hive
         run: |
           dart format --output=none --set-exit-if-changed .
@@ -242,6 +257,7 @@ jobs:
           dart pub publish --dry-run
       - name: durable_queue_drift
         if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        timeout-minutes: 8
         working-directory: packages/durable_queue_drift
         run: |
           dart format --output=none --set-exit-if-changed .
