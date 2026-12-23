@@ -125,7 +125,7 @@ String _compatibilityTable(Directory root) {
     ).firstMatch(pubspec)?.group(1);
     String from(String? constraint) => constraint == null
         ? '—'
-        : '${constraint.replaceFirst(RegExp(r'\^|>='), '')} or later';
+        : '${constraint.replaceFirst(RegExp(r'\^|>='), '')}+';
     final builtOn = _builtOn[name];
     final core = name == 'durable_queue' ? null : read('durable_queue');
     out.writeln(

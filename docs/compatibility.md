@@ -4,20 +4,20 @@ Which versions of Dart, Flutter, and other packages each durable_queue package n
 
 ## Packages and versions
 
-The current version of every package and what it requires. CI compares this table with each package's `pubspec.yaml`, so it cannot fall behind a release. "Or later" ends before the next breaking version, such as 4.0 for Dart or 2.0 for the core.
+The current version of every package and what it requires. CI compares this table with each package's `pubspec.yaml`, so it cannot fall behind a release. "3.13.0+" means 3.13.0 or later, up to the next breaking version, such as 4.0 for Dart or 2.0 for the core.
 
 | Package | Version | Core | Dart | Flutter | Built on |
 | --- | --- | --- | --- | --- | --- |
-| [`durable_queue`](https://pub.dev/packages/durable_queue) | 1.1.4 | — | 3.13.0 or later | — | — |
-| [`durable_queue_sqlite`](https://pub.dev/packages/durable_queue_sqlite) | 1.2.3 | 1.1.1 or later | 3.13.0 or later | — | `sqlite3` 3.9.2 or later |
-| [`durable_queue_drift`](https://pub.dev/packages/durable_queue_drift) | 1.2.3 | 1.1.1 or later | 3.13.0 or later | — | `drift` 2.35.4 or later |
-| [`durable_queue_hive`](https://pub.dev/packages/durable_queue_hive) | 1.0.4 | 1.1.1 or later | 3.13.0 or later | — | `hive_ce` 2.24.0 or later |
-| [`durable_queue_encryption`](https://pub.dev/packages/durable_queue_encryption) | 1.1.3 | 1.1.1 or later | 3.13.0 or later | — | `cryptography` 2.9.0 or later |
-| [`durable_queue_dio`](https://pub.dev/packages/durable_queue_dio) | 1.0.3 | 1.1.1 or later | 3.13.0 or later | — | `dio` 5.11.1 or later |
-| [`durable_queue_flutter`](https://pub.dev/packages/durable_queue_flutter) | 1.1.3 | 1.1.1 or later | 3.13.0 or later | 3.47.0 or later | — |
-| [`durable_queue_connectivity`](https://pub.dev/packages/durable_queue_connectivity) | 1.0.5 | 1.1.0 or later | 3.13.0 or later | 3.47.0 or later | `connectivity_plus` 7.3.2 or later |
-| [`durable_queue_transfer`](https://pub.dev/packages/durable_queue_transfer) | 1.1.2 | 1.1.1 or later | 3.13.0 or later | 3.47.0 or later | `background_downloader` 9.6.8 or later |
-| [`durable_queue_workmanager`](https://pub.dev/packages/durable_queue_workmanager) | 1.1.4 | 1.1.3 or later | 3.13.0 or later | 3.47.0 or later | `workmanager` 0.10.10 or later |
+| [`durable_queue`](https://pub.dev/packages/durable_queue) | 1.1.4 | — | 3.13.0+ | — | — |
+| [`durable_queue_sqlite`](https://pub.dev/packages/durable_queue_sqlite) | 1.2.3 | 1.1.1+ | 3.13.0+ | — | `sqlite3` 3.9.2+ |
+| [`durable_queue_drift`](https://pub.dev/packages/durable_queue_drift) | 1.2.3 | 1.1.1+ | 3.13.0+ | — | `drift` 2.35.4+ |
+| [`durable_queue_hive`](https://pub.dev/packages/durable_queue_hive) | 1.0.4 | 1.1.1+ | 3.13.0+ | — | `hive_ce` 2.24.0+ |
+| [`durable_queue_encryption`](https://pub.dev/packages/durable_queue_encryption) | 1.1.3 | 1.1.1+ | 3.13.0+ | — | `cryptography` 2.9.0+ |
+| [`durable_queue_dio`](https://pub.dev/packages/durable_queue_dio) | 1.0.3 | 1.1.1+ | 3.13.0+ | — | `dio` 5.11.1+ |
+| [`durable_queue_flutter`](https://pub.dev/packages/durable_queue_flutter) | 1.1.3 | 1.1.1+ | 3.13.0+ | 3.47.0+ | — |
+| [`durable_queue_connectivity`](https://pub.dev/packages/durable_queue_connectivity) | 1.0.5 | 1.1.0+ | 3.13.0+ | 3.47.0+ | `connectivity_plus` 7.3.2+ |
+| [`durable_queue_transfer`](https://pub.dev/packages/durable_queue_transfer) | 1.1.2 | 1.1.1+ | 3.13.0+ | 3.47.0+ | `background_downloader` 9.6.8+ |
+| [`durable_queue_workmanager`](https://pub.dev/packages/durable_queue_workmanager) | 1.1.4 | 1.1.3+ | 3.13.0+ | 3.47.0+ | `workmanager` 0.10.10+ |
 
 ## Flutter version
 
