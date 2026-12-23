@@ -229,6 +229,7 @@ jobs:
     name: durable_queue_connectivity (Flutter ${{ matrix.flutter }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         # 3.47.0 is the oldest supported: the first Flutter with Dart 3.13.
         flutter: ['3.47.0', stable]
@@ -255,13 +256,17 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze --fatal-infos
       - run: flutter test
-      - run: flutter pub publish --dry-run
+      # Releases use stable. Flutter 3.47.0 edits analysis_options.yaml in
+      # `pub get`, which the dry run reports as an uncommitted change.
+      - if: matrix.flutter == 'stable'
+        run: flutter pub publish --dry-run
 
   durable_queue_flutter:
     # A Flutter package outside the Dart workspace, resolved on its own.
     name: durable_queue_flutter (Flutter ${{ matrix.flutter }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         # 3.47.0 is the oldest supported: the first Flutter with Dart 3.13.
         flutter: ['3.47.0', stable]
@@ -288,13 +293,17 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze --fatal-infos
       - run: flutter test
-      - run: flutter pub publish --dry-run
+      # Releases use stable. Flutter 3.47.0 edits analysis_options.yaml in
+      # `pub get`, which the dry run reports as an uncommitted change.
+      - if: matrix.flutter == 'stable'
+        run: flutter pub publish --dry-run
 
   durable_queue_workmanager:
     # A Flutter package outside the Dart workspace, resolved on its own.
     name: durable_queue_workmanager (Flutter ${{ matrix.flutter }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         # 3.47.0 is the oldest supported: the first Flutter with Dart 3.13.
         flutter: ['3.47.0', stable]
@@ -321,7 +330,10 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze --fatal-infos
       - run: flutter test
-      - run: flutter pub publish --dry-run
+      # Releases use stable. Flutter 3.47.0 edits analysis_options.yaml in
+      # `pub get`, which the dry run reports as an uncommitted change.
+      - if: matrix.flutter == 'stable'
+        run: flutter pub publish --dry-run
 
   durable_queue_transfer:
     # A Flutter package outside the Dart workspace, resolved on its own.
@@ -329,6 +341,7 @@ jobs:
     name: durable_queue_transfer (Flutter ${{ matrix.flutter }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         # 3.47.0 is the oldest supported: the first Flutter with Dart 3.13.
         flutter: ['3.47.0', stable]
@@ -355,7 +368,10 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze --fatal-infos
       - run: flutter test
-      - run: flutter pub publish --dry-run
+      # Releases use stable. Flutter 3.47.0 edits analysis_options.yaml in
+      # `pub get`, which the dry run reports as an uncommitted change.
+      - if: matrix.flutter == 'stable'
+        run: flutter pub publish --dry-run
 
   durable_queue_demo:
     # The demo app: analysis and the demo server tests. The kill tests on an
