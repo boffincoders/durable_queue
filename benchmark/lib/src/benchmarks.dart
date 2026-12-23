@@ -348,10 +348,21 @@ final class BenchmarkRunner {
     if (result.completed != int.parse(pending)) {
       throw StateError('drain completed ${result.completed} tasks');
     }
-    final peak = ProcessInfo.maxRss;
+    final peak = _peakMemory();
     await queue.close();
     await kind.close(storage);
     return peak;
+  }
+
+  /// The most resident memory this process has used, in bytes.
+  static int _peakMemory() {
+    if (!Platform.isLinux) return ProcessInfo.maxRss;
+    // On Linux, maxRss starts at the peak of the process that started this
+    // one, here the benchmark itself. VmHWM counts this program only.
+    final line = File('/proc/self/status')
+        .readAsLinesSync()
+        .firstWhere((line) => line.startsWith('VmHWM:'));
+    return int.parse(RegExp(r'\d+').firstMatch(line)!.group(0)!) * 1024;
   }
 
   static DurableQueue _queue(QueueStorage storage) =>

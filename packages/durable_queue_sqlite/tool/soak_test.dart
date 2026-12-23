@@ -16,7 +16,7 @@
 //  * some tasks fail on every attempt, on purpose;
 //  * the process is killed with SIGKILL at random moments and restarted.
 // When the time is up, a last worker, with the same faults but no kill,
-// runs what is left.
+// drains what is left.
 //
 // Checks:
 //  * no task is lost once enqueue returned its id;
@@ -352,22 +352,15 @@ Future<void> _worker(
   );
 
   // Calls from the app report storage errors to the app, which tries again.
-  await _untilStored(queue.start);
-  stdout.writeln('running');
-  await stdout.flush();
-
   if (finish) {
-    // start() above already runs the queue; wait until nothing is left.
-    while (true) {
-      final waiting = await sqlite.getPending();
-      final running = await sqlite.getByStatus(TaskStatus.running, limit: 1);
-      if (waiting.isEmpty && running.isEmpty) break;
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    }
+    await _untilStored(() => queue.drain(waitForScheduled: true));
     reports.cancel();
     report();
     return;
   }
+  await _untilStored(queue.start);
+  stdout.writeln('running');
+  await stdout.flush();
 
   final normal = RetryPolicy.fixed(
     maxAttempts: 1000,
