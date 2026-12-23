@@ -1,3 +1,10 @@
+## 1.2.3
+
+* `tool/soak_test.dart`: a soak test with fault injection. It keeps a queue
+  busy for minutes while storage calls fail, handlers throw and hang, and the
+  process is killed at random, then checks that nothing was lost, stuck, or
+  out of order. CI runs it on Linux and macOS.
+
 ## 1.2.2
 
 Documentation only.

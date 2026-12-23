@@ -295,6 +295,12 @@ final docPages = [
     title: 'Benchmarks',
   ),
   DocPage(
+    'docs/compatibility.md',
+    'compatibility/',
+    section: 'Trust',
+    title: 'Compatibility',
+  ),
+  DocPage(
     'SECURITY.md',
     'security/',
     section: 'Trust',

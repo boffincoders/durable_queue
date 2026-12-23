@@ -1,7 +1,7 @@
 // Runs the durable_queue benchmarks and prints Markdown tables.
 //
 //   dart run benchmark/bin/benchmark.dart [--quick] [--only Memory,Hive]
-//       [--benchmarks enqueue,drain,recovery,history] [--out <directory>]
+//       [--benchmarks enqueue,drain,recovery,history,memory] [--out <directory>]
 //
 // --out writes results.md and results.json. See docs/benchmarks.md for the
 // method.
@@ -11,6 +11,12 @@ import 'dart:io';
 import 'package:durable_queue_benchmark/durable_queue_benchmark.dart';
 
 Future<void> main(List<String> args) async {
+  // Started by the memory benchmark for each measurement.
+  if (args.isNotEmpty && args.first == '--measure-memory') {
+    final peak = await BenchmarkRunner.measureMemory(args.sublist(1));
+    stdout.writeln('peak $peak');
+    return;
+  }
   String? option(String name) {
     final index = args.indexOf('--$name');
     return index >= 0 && index + 1 < args.length ? args[index + 1] : null;
@@ -23,7 +29,7 @@ Future<void> main(List<String> args) async {
     for (final kind in allKinds)
       if (only == null || only.contains(kind.name)) kind,
   ];
-  const all = ['enqueue', 'drain', 'recovery', 'history'];
+  const all = ['enqueue', 'drain', 'recovery', 'history', 'memory'];
   final benchmarks = option('benchmarks')?.split(',') ?? all;
 
   final runner = BenchmarkRunner(sizes, log: stderr.writeln);
@@ -35,7 +41,8 @@ Future<void> main(List<String> args) async {
           'enqueue' => await runner.enqueue(kind),
           'drain' => await runner.drain(kind),
           'recovery' => await runner.recovery(kind),
-          _ => await runner.history(kind),
+          'history' => await runner.history(kind),
+          _ => await runner.memory(kind, Platform.script.toFilePath()),
         };
         results.putIfAbsent(benchmark, () => {})[kind.name] = row;
       }

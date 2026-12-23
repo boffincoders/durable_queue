@@ -26,11 +26,11 @@ Built on [`connectivity_plus`](https://pub.dev/packages/connectivity_plus), with
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.3
-  durable_queue_connectivity: ^1.0.4
+  durable_queue: ^1.1.4
+  durable_queue_connectivity: ^1.0.5
 ```
 
-Requires Flutter, because `connectivity_plus` is a Flutter plugin. Follow its platform notes (for example the Android `ACCESS_NETWORK_STATE` permission, which it adds for you).
+Requires Flutter 3.47 or later, the first with Dart 3.13; `connectivity_plus` is a Flutter plugin. Follow its platform notes (for example the Android `ACCESS_NETWORK_STATE` permission, which it adds for you).
 
 ## Use it
 

@@ -52,3 +52,7 @@ String _digits(num value) => value >= 100
     : value >= 10
     ? value.toStringAsFixed(1)
     : value.toStringAsFixed(2);
+
+/// [bytes] in megabytes (1,000,000 bytes).
+String formatMegabytes(double bytes) =>
+    '${(bytes / 1e6).toStringAsFixed(bytes < 1e7 ? 1 : 0)} MB';

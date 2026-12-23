@@ -1,6 +1,6 @@
 name: durable_queue_connectivity
 description: 'Offline network gate for Flutter. Queued API requests and sync wait while the device is offline, without using retries, until the connection returns.'
-version: 1.0.4
+version: 1.0.5
 repository: https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue_connectivity
 issue_tracker: https://github.com/boffincoders/durable_queue/issues
 topics:
@@ -12,7 +12,7 @@ topics:
 
 environment:
   sdk: ^3.13.0
-  flutter: ">=3.7.0"
+  flutter: ">=3.47.0"
 
 # Not part of the root pub workspace: this package needs the Flutter SDK,
 # and the other packages must stay resolvable with plain Dart.

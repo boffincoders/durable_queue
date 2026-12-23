@@ -1,6 +1,6 @@
 # Benchmarks
 
-What the durable_queue packages cost: storing a task, running it, recovering after a crash, and working with a long history. The numbers below come from one run of the [Benchmarks workflow](https://github.com/boffincoders/durable_queue/actions/runs/40456305352) on GitHub's hosted runners, at commit [`0c61136`](https://github.com/boffincoders/durable_queue/commit/0c6113679be9504b3a3f8245a03f36d1f7faf9fd) (27 October 2026).
+What the durable_queue packages cost: storing a task, running it, recovering after a crash, working with a long history, and the memory it takes. The timings below come from one run of the [Benchmarks workflow](https://github.com/boffincoders/durable_queue/actions/runs/40456305352) on GitHub's hosted runners, at commit [`0c61136`](https://github.com/boffincoders/durable_queue/commit/0c6113679be9504b3a3f8245a03f36d1f7faf9fd) (27 October 2026).
 
 ## Method
 
@@ -62,6 +62,20 @@ What the durable_queue packages cost: storing a task, running it, recovering aft
 | Hive | 1.55 s | 0.10 µs | 572 ms | 1.41 s | 0.10 µs | 323 ms |
 | Hive (no flush) | 1.55 s | 0.10 µs | 162 ms | 1.45 s | 0.10 µs | 136 ms |
 
+### Memory
+
+The most resident memory a new process used to open the storage and run 1,000 pending tasks: first with no history, then how much more it used with 10,000 and 100,000 completed tasks stored. Median of 3 processes.
+
+| Storage | Ubuntu: no history | Ubuntu: 10,000 | Ubuntu: 100,000 | macOS: no history | macOS: 10,000 | macOS: 100,000 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Memory | 19 MB | +32 MB | +98 MB | 27 MB | +32 MB | +98 MB |
+| SQLite | 16 MB | +0.1 MB | +0.0 MB | 23 MB | +0.0 MB | +0.1 MB |
+| SQLite + encryption | 16 MB | −0.0 MB | +0.2 MB | 22 MB | +0.6 MB | +0.6 MB |
+| Hive | 50 MB | +26 MB | +257 MB | 58 MB | +33 MB | +266 MB |
+| Hive (no flush) | 50 MB | +27 MB | +257 MB | 58 MB | +35 MB | +266 MB |
+
+This was measured later than the timings above, on 23 December 2026 with Dart 3.14.5: [Ubuntu](https://github.com/boffincoders/durable_queue/actions/runs/51295713135) at commit [`80a06bb`](https://github.com/boffincoders/durable_queue/commit/80a06bb284a79e5a6de18b724eed0b398b59454c), [macOS](https://github.com/boffincoders/durable_queue/actions/runs/51292424761) at [`8205ee3`](https://github.com/boffincoders/durable_queue/commit/8205ee3507d94886a3bd99c6408c85c5f0dea245). The change to the benchmark between the two commits only affects how memory is read on Linux. The program is a plain Dart one, compiled ahead of time; a Flutter app uses more for its own needs. The benchmark's tasks have small payloads, so larger ones take more memory in Hive and in memory.
+
 ## What the numbers say
 
 * **Storing a task durably costs about 0.15 to 0.3 ms** with SQLite or Hive, most of it waiting for the disk. Hive without flushing is about four times faster, at the price described in its README: the last writes can be lost on power loss.
@@ -70,5 +84,6 @@ What the durable_queue packages cost: storing a task, running it, recovering aft
 * **Recovery takes one write per interrupted task:** about 0.25 to 0.6 s for 1,000 of them.
 * **A long history does not slow SQLite down:** with 100,000 completed tasks, opening takes about 1 to 2 ms and finding the next task about 15 to 31 µs, because its queries use indexes.
 * **Hive reads every task when it opens:** about 1.5 s with 101,000 tasks, then lookups are in memory. Purge finished tasks you no longer need (`DurableQueue.purge`), or use SQLite for very large queues.
+* **SQLite's memory use does not grow with the history:** less than 1 MB more with 100,000 completed tasks, because rows stay on disk. Hive keeps every task in memory, about 260 MB for the same history.
 
 Numbers vary between machines and runs. To compare two versions, run both on the same machine.

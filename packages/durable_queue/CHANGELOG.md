@@ -1,3 +1,10 @@
+## 1.1.4
+
+Documentation only.
+
+* The README links to the new compatibility page, to the soak test, and to the
+  Riverpod and Bloc recipes.
+
 ## 1.1.3
 
 * Fix: `drain()` could wait forever, or until its time limit, when another

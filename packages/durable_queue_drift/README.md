@@ -57,7 +57,7 @@ A crash between the two leaves an order without its task. If that matters, enque
 
 ## Durability and platforms
 
-A stored task is as durable as the rest of your drift database: with drift's defaults on native platforms, a committed transaction survives the app being killed. It runs wherever your drift database runs, including the web. It needs drift 2.35.1 or later: earlier versions could lose writes made in transactions on the web (IndexedDB), and every queue write runs in one.
+A stored task is as durable as the rest of your drift database: with drift's defaults on native platforms, a committed transaction survives the app being killed. It runs wherever your drift database runs, including the web. It needs drift 2.35.4 or later; versions before 2.35.1 could lose writes made in transactions on the web (IndexedDB), and every queue write runs in one.
 
 ## Limits
 

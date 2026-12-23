@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:durable_queue/durable_queue.dart';
@@ -17,6 +18,9 @@ final class Sizes {
     required this.historyCompleted,
     required this.historyPending,
     required this.nextReadyCalls,
+    required this.memoryRounds,
+    required this.memoryCompleted,
+    required this.memoryPending,
   });
 
   /// The sizes reported in docs/benchmarks.md.
@@ -30,6 +34,9 @@ final class Sizes {
     historyCompleted: 100000,
     historyPending: 1000,
     nextReadyCalls: 1000,
+    memoryRounds: 3,
+    memoryCompleted: [0, 10000, 100000],
+    memoryPending: 1000,
   );
 
   /// A fast run that checks that every benchmark works.
@@ -43,6 +50,9 @@ final class Sizes {
     historyCompleted: 2000,
     historyPending: 50,
     nextReadyCalls: 100,
+    memoryRounds: 1,
+    memoryCompleted: [0, 2000],
+    memoryPending: 50,
   );
 
   final int rounds;
@@ -54,6 +64,11 @@ final class Sizes {
   final int historyCompleted;
   final int historyPending;
   final int nextReadyCalls;
+  final int memoryRounds;
+
+  /// Completed tasks stored in each memory measurement, smallest first.
+  final List<int> memoryCompleted;
+  final int memoryPending;
 
   Map<String, Object> toJson() => {
     'rounds': rounds,
@@ -65,6 +80,9 @@ final class Sizes {
     'historyCompleted': historyCompleted,
     'historyPending': historyPending,
     'nextReadyCalls': nextReadyCalls,
+    'memoryRounds': memoryRounds,
+    'memoryCompleted': memoryCompleted,
+    'memoryPending': memoryPending,
   };
 }
 
@@ -239,6 +257,112 @@ final class BenchmarkRunner {
       'drainPerSecond':
           sizes.historyPending / (drain / Duration.microsecondsPerSecond),
     };
+  }
+
+  /// Resident memory of a process that opens a storage with a history of
+  /// completed tasks and runs the pending ones.
+  ///
+  /// Each measurement is a new process, so that setting up the data and
+  /// earlier benchmarks do not count. It runs [script] compiled ahead of
+  /// time, like a release app: under `dart run`, the compiler itself uses
+  /// hundreds of megabytes. [script] must pass the arguments after
+  /// `--measure-memory` to [measureMemory] and print `peak <bytes>`.
+  Future<Map<String, Object>> memory(StorageKind kind, String script) async {
+    final program = _compiled ??= await _compile(script);
+    final peaks = <String, Object>{};
+    for (final completed in sizes.memoryCompleted) {
+      final rounds = <int>[];
+      for (var round = 0; round < sizes.memoryRounds; round++) {
+        final file = _nextFile();
+        // The memory storage lives in the process that is measured.
+        if (kind.persistent) {
+          await kind.fill(
+            _root,
+            file,
+            _tasks(completed: completed, pending: sizes.memoryPending),
+          );
+        }
+        final result = await Process.run(program, [
+          '--measure-memory',
+          kind.name,
+          _root.path,
+          file,
+          '$completed',
+          '${sizes.memoryPending}',
+        ]);
+        if (result.exitCode != 0) {
+          throw StateError('memory process failed: ${result.stderr}');
+        }
+        final line = const LineSplitter()
+            .convert(result.stdout as String)
+            .lastWhere((line) => line.startsWith('peak '));
+        rounds.add(int.parse(line.substring(5)));
+      }
+      final median = Samples(rounds).median;
+      peaks['$completed'] = median;
+      _log(
+        'memory ${kind.name}, $completed completed: '
+        '${formatMegabytes(median)}',
+      );
+    }
+    return peaks;
+  }
+
+  String? _compiled;
+
+  /// Builds [script] and returns the executable. `dart build cli` also
+  /// bundles SQLite, which `dart compile exe` cannot.
+  Future<String> _compile(String script) async {
+    _log('memory: compiling');
+    final output = '${_root.path}/build';
+    final result = await Process.run(Platform.resolvedExecutable, [
+      'build',
+      'cli',
+      '--target',
+      script,
+      '--output',
+      output,
+    ], workingDirectory: File(script).parent.parent.path);
+    if (result.exitCode != 0) {
+      throw StateError('dart build cli failed: ${result.stderr}');
+    }
+    return Directory('$output/bundle/bin').listSync().single.path;
+  }
+
+  /// The measured process of [memory]: opens the storage, runs its pending
+  /// tasks, and returns the most memory the process used, in bytes.
+  static Future<int> measureMemory(List<String> args) async {
+    final [name, directory, file, completed, pending] = args;
+    final kind = allKinds.firstWhere((kind) => kind.name == name);
+    final root = Directory(directory);
+    if (!kind.persistent) {
+      await kind.fill(
+        root,
+        file,
+        _tasks(completed: int.parse(completed), pending: int.parse(pending)),
+      );
+    }
+    final storage = await kind.open(root, file);
+    final queue = _queue(storage);
+    final result = await queue.drain();
+    if (result.completed != int.parse(pending)) {
+      throw StateError('drain completed ${result.completed} tasks');
+    }
+    final peak = _peakMemory();
+    await queue.close();
+    await kind.close(storage);
+    return peak;
+  }
+
+  /// The most resident memory this process has used, in bytes.
+  static int _peakMemory() {
+    if (!Platform.isLinux) return ProcessInfo.maxRss;
+    // On Linux, maxRss starts at the peak of the process that started this
+    // one, here the benchmark itself. VmHWM counts this program only.
+    final line = File('/proc/self/status')
+        .readAsLinesSync()
+        .firstWhere((line) => line.startsWith('VmHWM:'));
+    return int.parse(RegExp(r'\d+').firstMatch(line)!.group(0)!) * 1024;
   }
 
   static DurableQueue _queue(QueueStorage storage) =>
