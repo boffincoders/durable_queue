@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
 
+# A new push to a pull request replaces the run of the push before it, so
+# old runs do not hold machines. Runs on main always finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   durable_queue:
     name: durable_queue (Dart ${{ matrix.sdk }})
@@ -36,7 +42,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest] # macOS: the macos job
         sdk: ['3.13.0', stable]
     defaults:
       run:
@@ -78,7 +84,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest] # macOS: the macos job
         sdk: ['3.13.0', stable]
     defaults:
       run:
@@ -101,7 +107,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest] # macOS: the macos job
         sdk: ['3.13.0', stable]
     defaults:
       run:
@@ -129,7 +135,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest] # macOS: the macos job
         sdk: ['3.13.0', stable]
     defaults:
       run:
@@ -156,7 +162,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest] # macOS: the macos job
         sdk: ['3.13.0', stable]
     defaults:
       run:
@@ -174,6 +180,72 @@ jobs:
       - run: dart test
       - run: dart run example/main.dart
       - run: dart pub publish --dry-run
+
+  macos:
+    # Every macOS check in one job per Dart version. GitHub has few macOS
+    # machines: with a job per package, some waited until GitHub gave up. A
+    # package that fails does not stop the ones after it.
+    name: macOS packages (Dart ${{ matrix.sdk }})
+    runs-on: macos-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: ['3.13.0', stable]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+      - id: get
+        run: dart pub get
+      - name: durable_queue_sqlite
+        if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        working-directory: packages/durable_queue_sqlite
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos
+          dart test
+          dart run example/main.dart
+          dart run tool/crash_test.dart --tasks 1000 --concurrency 8 --seed ${{ github.run_number }}
+          dart run tool/soak_test.dart --minutes 1 --concurrency 8 --seed ${{ github.run_number }}
+          dart pub publish --dry-run
+      - name: durable_queue_dio
+        if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        working-directory: packages/durable_queue_dio
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos
+          dart test
+          dart run example/main.dart
+          dart pub publish --dry-run
+      - name: durable_queue_encryption
+        if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        working-directory: packages/durable_queue_encryption
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos
+          dart test
+          dart run example/main.dart
+          dart pub publish --dry-run
+      - name: durable_queue_hive
+        if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        working-directory: packages/durable_queue_hive
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos
+          dart test
+          dart run example/main.dart
+          dart pub publish --dry-run
+      - name: durable_queue_drift
+        if: ${{ !cancelled() && steps.get.outcome == 'success' }}
+        working-directory: packages/durable_queue_drift
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos
+          dart test
+          dart run example/main.dart
+          dart pub publish --dry-run
 
   durable_queue_test_support:
     name: durable_queue_test_support
