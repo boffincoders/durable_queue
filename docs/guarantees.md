@@ -51,7 +51,7 @@ This page says what the durable_queue packages promise, what they do not, and ho
 
 ## How we test it
 
-* Every package has its own test suite, run in CI on every push: the Dart packages with the oldest supported Dart (3.13) and the latest stable (SQLite and Dio also on macOS), the Flutter packages with the latest stable Flutter. Time-dependent behaviour is tested with `FakeQueueClock`, without waiting.
+* Every package has its own test suite, run in CI on every push: the Dart packages with the oldest supported Dart (3.13) and the latest stable (SQLite and Dio also on macOS), the Flutter packages with the oldest supported Flutter (3.47.0) and the latest stable. See [compatibility](compatibility.md). Time-dependent behaviour is tested with `FakeQueueClock`, without waiting.
 * `durable_queue_encryption` runs the storage contract suite over memory and SQLite storage, decrypts data produced by an independent AES-GCM implementation, checks that a changed record or one copied onto another task is rejected, and runs in Chrome.
 * New features are mutation-tested: we change the code on purpose (drop a check, flip a condition) and make sure a test fails.
 * Storage adapters run a shared storage contract suite. `durable_queue_sqlite` runs it natively and in a browser (WebAssembly and IndexedDB), and is tested with several isolates writing to one file at once. `durable_queue_hive` runs it on real Hive files and in a browser, and kills a writing process with `SIGKILL` to check that every completed save is kept.

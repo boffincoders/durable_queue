@@ -39,8 +39,8 @@ The operating system runs the transfer, through [`background_downloader`](https:
 ```yaml
 dependencies:
   background_downloader: ^9.6.4
-  durable_queue: ^1.1.3
-  durable_queue_sqlite: ^1.2.2
+  durable_queue: ^1.1.4
+  durable_queue_sqlite: ^1.2.3
   durable_queue_transfer: ^1.1.2
 ```
 

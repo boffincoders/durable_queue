@@ -22,11 +22,11 @@ Flutter integration for [`durable_queue`](https://pub.dev/packages/durable_queue
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.3
-  durable_queue_flutter: ^1.1.2
+  durable_queue: ^1.1.4
+  durable_queue_flutter: ^1.1.3
 ```
 
-Requires Flutter 3.13 or later.
+Requires Flutter 3.47 or later, the first with Dart 3.13. Using Riverpod or Bloc? See the recipes for [Riverpod](https://github.com/boffincoders/durable_queue/blob/main/docs/cookbook.md#use-the-queue-with-riverpod) and [Bloc](https://github.com/boffincoders/durable_queue/blob/main/docs/cookbook.md#use-the-queue-with-bloc).
 
 ## Start the queue with the app
 

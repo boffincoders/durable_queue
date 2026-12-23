@@ -1,3 +1,10 @@
+## 1.0.5
+
+* The pubspec and README ask for Flutter 3.47 or later. This is what installing
+  the package already needed: it requires Dart 3.13, which Flutter first
+  included in 3.47.0. The old minimum, 3.7, could not be installed. CI now also
+  tests with Flutter 3.47.0.
+
 ## 1.0.4
 
 Documentation only.

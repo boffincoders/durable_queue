@@ -103,7 +103,7 @@ The features come in three layers. Most apps need only the first.
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.3
+  durable_queue: ^1.1.4
 ```
 
 ## Packages
@@ -941,7 +941,7 @@ Persistence is not background execution. A terminated app stays terminated until
 
 Do not put secrets in task payloads or exception text. The queue stores them as plain data. To encrypt payloads and error messages at rest, wrap your storage with [`durable_queue_encryption`](https://pub.dev/packages/durable_queue_encryption). To report a vulnerability, see the [security policy](https://github.com/boffincoders/durable_queue/blob/main/SECURITY.md).
 
-The full list, including what is not promised and how it is tested on devices: [Guarantees](https://github.com/boffincoders/durable_queue/blob/main/docs/guarantees.md). Measured costs: [Benchmarks](https://github.com/boffincoders/durable_queue/blob/main/docs/benchmarks.md).
+The full list, including what is not promised and how it is tested on devices: [Guarantees](https://github.com/boffincoders/durable_queue/blob/main/docs/guarantees.md). Measured costs: [Benchmarks](https://github.com/boffincoders/durable_queue/blob/main/docs/benchmarks.md). Versions, platforms, and what works together: [Compatibility](https://github.com/boffincoders/durable_queue/blob/main/docs/compatibility.md). Try to break it yourself: the [crash and soak tests](https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue_sqlite#crash-and-soak-tests).
 
 ## Examples
 
@@ -952,7 +952,7 @@ dart run example/orchestration.dart  # chains, dependencies, priorities
 dart run example/rate_limits_and_gates.dart  # rate limits, offline gate
 ```
 
-More recipes, from offline forms to background jobs: [Cookbook](https://github.com/boffincoders/durable_queue/blob/main/docs/cookbook.md). A complete Flutter app, killed mid-upload in CI: [durable_queue_demo](https://github.com/boffincoders/durable_queue/tree/main/examples/durable_queue_demo).
+With your state management: [Riverpod](https://github.com/boffincoders/durable_queue/blob/main/docs/cookbook.md#use-the-queue-with-riverpod) and [Bloc](https://github.com/boffincoders/durable_queue/blob/main/docs/cookbook.md#use-the-queue-with-bloc). More recipes, from offline forms to background jobs: [Cookbook](https://github.com/boffincoders/durable_queue/blob/main/docs/cookbook.md). A complete Flutter app, killed mid-upload in CI: [durable_queue_demo](https://github.com/boffincoders/durable_queue/tree/main/examples/durable_queue_demo).
 
 ## Contributing and feedback
 

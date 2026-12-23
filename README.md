@@ -123,7 +123,9 @@ Every package is optional. Start with the core and its built-in pieces, then swa
 * [Solutions](docs/solutions.md): offline API requests, failed-call retries, background uploads, offline forms, sync, and Workmanager, each with the package and a runnable example.
 * [What durable_queue guarantees](docs/guarantees.md): what is promised, what is not, and how it is tested, including the device kill tests.
 * [Cookbook](docs/cookbook.md): offline forms, ordered chat messages, upload then notify, rate-limited sync, background jobs, progress in the UI, failed work, and testing. Every recipe is a file that CI compiles.
-* [Benchmarks](docs/benchmarks.md): what storing, running, and recovering tasks costs with each storage, measured on GitHub's runners, with the method.
+* [Compatibility](docs/compatibility.md): the Dart, Flutter, and package versions each package needs, its platforms, what CI tests, and what each storage can do.
+* State management: recipes for [Riverpod](docs/cookbook.md#use-the-queue-with-riverpod) and [Bloc](docs/cookbook.md#use-the-queue-with-bloc).
+* [Benchmarks](docs/benchmarks.md): what storing, running, and recovering tasks costs with each storage, and how much memory a long history uses, measured on GitHub's runners, with the method.
 * [Security policy](SECURITY.md): how to report a vulnerability privately, and what is stored in plain text.
 * [Roadmap](ROADMAP.md): what is available, what comes next, and what is only considered.
 
@@ -131,7 +133,7 @@ Every package is optional. Start with the core and its built-in pieces, then swa
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.3
+  durable_queue: ^1.1.4
 ```
 
 New to it? Start with the [quick start](docs/quickstart.md): a working offline outbox in five minutes. Then the [guide](packages/durable_queue/README.md) goes in three parts: [the basics](packages/durable_queue/README.md#part-1-the-basics) every app needs, [offline-first apps](packages/durable_queue/README.md#part-2-offline-first-apps), and [advanced](packages/durable_queue/README.md#part-3-advanced) features for complex production apps. Everything is also on the [documentation site](https://boffincoders.github.io/durable_queue/). Adapter authors should read the [storage contract](packages/durable_queue/STORAGE.md).
@@ -152,7 +154,7 @@ packages/
   durable_queue_sqlite/         SQLite storage (published to pub.dev)
   durable_queue_test_support/   shared test helpers (not published)
 benchmark/                      benchmarks behind docs/benchmarks.md
-docs/                           solutions, guarantees, cookbook, benchmarks, and media
+docs/                           solutions, guarantees, compatibility, cookbook, benchmarks, and media
 examples/                     demo app, cookbook recipes, and an index (examples/README.md)
   cookbook/                     the cookbook's recipes, checked by CI (not published)
   cookbook_stacks/              recipes with Firebase, Supabase, Riverpod, and Bloc (not published)

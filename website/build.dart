@@ -914,7 +914,8 @@ ${faq.map((f) => '### ${f.q}\n\n${_text(f.a.replaceAll('<code>', '`').replaceAll
 - [Solutions](${Site.url}solutions/): offline API requests, retries, background uploads, offline forms, sync, and Workmanager, one section per problem
 - [Cookbook](${Site.url}cookbook/): offline forms, ordered chat messages, upload then notify, rate-limited sync, background jobs, progress in the UI, testing
 - [Guarantees](${Site.url}guarantees/): what is promised, what is not, and how it is tested
-- [Benchmarks](${Site.url}benchmarks/): cost of storing, running and recovering tasks with each storage
+- [Benchmarks](${Site.url}benchmarks/): cost of storing, running and recovering tasks with each storage, and memory use
+- [Compatibility](${Site.url}compatibility/): Dart, Flutter, and package versions, platforms, and what each storage can do
 - [Demo app](${Site.url}demo/): a photo outbox app and the device kill tests
 - [Security policy](${Site.url}security/): reporting a vulnerability, and what is stored in plain text
 - [Storage contract](${Site.url}storage-contract/): for authors of storage adapters

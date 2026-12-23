@@ -58,6 +58,10 @@ jobs:
       # --seed.
       - name: Crash-recovery test
         run: dart run tool/crash_test.dart --tasks 1000 --concurrency 8 --seed ${{ github.run_number }}
+      # A minute of random storage faults, failing and hanging handlers, and
+      # kills, then the same kind of checks.
+      - name: Soak test
+        run: dart run tool/soak_test.dart --minutes 1 --concurrency 8 --seed ${{ github.run_number }}
       # 0.1.0 broke web builds. Compile a small web entry point so that
       # cannot happen again unnoticed.
       - name: Web build check
@@ -222,11 +226,12 @@ jobs:
 
   durable_queue_connectivity:
     # A Flutter package outside the Dart workspace, resolved on its own.
-    name: durable_queue_connectivity (Flutter ${{ matrix.channel }})
+    name: durable_queue_connectivity (Flutter ${{ matrix.flutter }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        channel: [stable]
+        # 3.47.0 is the oldest supported: the first Flutter with Dart 3.13.
+        flutter: ['3.47.0', stable]
     defaults:
       run:
         working-directory: packages/durable_queue_connectivity
@@ -234,7 +239,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          channel: ${{ matrix.channel }}
+          channel: stable
+          flutter-version: ${{ matrix.flutter != 'stable' && matrix.flutter || '' }}
       # Test against durable_queue in this repository, not the published
       # one, so a change that needs an unreleased core version is tested
       # before it is published. pub leaves this file out when publishing.
@@ -253,11 +259,12 @@ jobs:
 
   durable_queue_flutter:
     # A Flutter package outside the Dart workspace, resolved on its own.
-    name: durable_queue_flutter (Flutter ${{ matrix.channel }})
+    name: durable_queue_flutter (Flutter ${{ matrix.flutter }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        channel: [stable]
+        # 3.47.0 is the oldest supported: the first Flutter with Dart 3.13.
+        flutter: ['3.47.0', stable]
     defaults:
       run:
         working-directory: packages/durable_queue_flutter
@@ -265,7 +272,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          channel: ${{ matrix.channel }}
+          channel: stable
+          flutter-version: ${{ matrix.flutter != 'stable' && matrix.flutter || '' }}
       # Test against durable_queue in this repository, not the published
       # one, so a change that needs an unreleased core version is tested
       # before it is published. pub leaves this file out when publishing.
@@ -284,11 +292,12 @@ jobs:
 
   durable_queue_workmanager:
     # A Flutter package outside the Dart workspace, resolved on its own.
-    name: durable_queue_workmanager (Flutter ${{ matrix.channel }})
+    name: durable_queue_workmanager (Flutter ${{ matrix.flutter }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        channel: [stable]
+        # 3.47.0 is the oldest supported: the first Flutter with Dart 3.13.
+        flutter: ['3.47.0', stable]
     defaults:
       run:
         working-directory: packages/durable_queue_workmanager
@@ -296,7 +305,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          channel: ${{ matrix.channel }}
+          channel: stable
+          flutter-version: ${{ matrix.flutter != 'stable' && matrix.flutter || '' }}
       # Test against durable_queue in this repository, not the published
       # one, so a change that needs an unreleased core version is tested
       # before it is published. pub leaves this file out when publishing.
@@ -316,11 +326,12 @@ jobs:
   durable_queue_transfer:
     # A Flutter package outside the Dart workspace, resolved on its own.
     # background_downloader needs Flutter 3.47 or later.
-    name: durable_queue_transfer (Flutter ${{ matrix.channel }})
+    name: durable_queue_transfer (Flutter ${{ matrix.flutter }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        channel: [stable]
+        # 3.47.0 is the oldest supported: the first Flutter with Dart 3.13.
+        flutter: ['3.47.0', stable]
     defaults:
       run:
         working-directory: packages/durable_queue_transfer
@@ -328,7 +339,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          channel: ${{ matrix.channel }}
+          channel: stable
+          flutter-version: ${{ matrix.flutter != 'stable' && matrix.flutter || '' }}
       # Test against durable_queue in this repository, not the published
       # one, so a change that needs an unreleased core version is tested
       # before it is published. pub leaves this file out when publishing.

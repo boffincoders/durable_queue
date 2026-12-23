@@ -36,14 +36,14 @@ A starting `DurableQueue` treats every task still marked running as interrupted 
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.3
-  durable_queue_sqlite: ^1.2.2
-  durable_queue_workmanager: ^1.1.3
+  durable_queue: ^1.1.4
+  durable_queue_sqlite: ^1.2.3
+  durable_queue_workmanager: ^1.1.4
   workmanager: ^0.10.10
   path_provider: ^2.1.0
 ```
 
-Requires Flutter 3.38 or later (as Workmanager does). Use storage that several isolates can open, such as `durable_queue_sqlite` 0.2.2 or later; `MemoryQueueStorage` is not shared between isolates.
+Requires Flutter 3.47 or later, the first with Dart 3.13. Use storage that several isolates can open, such as `durable_queue_sqlite` 0.2.2 or later; `MemoryQueueStorage` is not shared between isolates.
 
 Then follow Workmanager's [platform setup](https://docs.page/fluttercommunity/flutter_workmanager/quickstart):
 

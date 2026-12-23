@@ -1,3 +1,9 @@
+## 1.2.3
+
+Documentation only.
+
+* The README gives the drift version the package requires, 2.35.4 or later.
+
 ## 1.2.2
 
 Documentation only.

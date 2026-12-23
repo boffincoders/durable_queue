@@ -1,3 +1,10 @@
+## 1.1.4
+
+* The pubspec and README ask for Flutter 3.47 or later. This is what installing
+  the package already needed: it requires Dart 3.13, which Flutter first
+  included in 3.47.0. The old minimum, 3.38, could not be installed. CI now also
+  tests with Flutter 3.47.0.
+
 ## 1.1.3
 
 * Requires `durable_queue` 1.1.3 or later, which fixes a background drain

@@ -31,8 +31,8 @@ Everything else (tasks, retries, priorities, dependencies, groups) works exactly
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.3
-  durable_queue_sqlite: ^1.2.2
+  durable_queue: ^1.1.4
+  durable_queue_sqlite: ^1.2.3
 ```
 
 SQLite itself comes from [`package:sqlite3`](https://pub.dev/packages/sqlite3) 3.x, which bundles a compiled SQLite with your app through Dart build hooks. You do not need `sqlite3_flutter_libs`. To use the operating system's SQLite or an encrypted build instead, see the [`sqlite3` hook options](https://github.com/simolus3/sqlite3.dart/blob/main/sqlite3/doc/hook.md).
@@ -122,13 +122,21 @@ final lease = SqliteQueueLease.open(path); // the path the storage uses
 
 Each check and change of the lease is one SQLite transaction, so two runners cannot both take it. Create one per runner and `close()` it when done. Native platforms only.
 
-## Crash-recovery test
+## Crash and soak tests
 
 `tool/crash_test.dart` kills a process running the queue with `SIGKILL` at random moments, restarts it until all work is done, and checks that nothing was lost or run out of order. Run it yourself:
 
 ```sh
 dart run tool/crash_test.dart --tasks 2000 --concurrency 8 --seed 42
 ```
+
+`tool/soak_test.dart` keeps a queue busy for as long as you like while storage calls fail at random (before or after the write), handlers throw or hang, and the process is killed. Then it checks that every accepted task ended the way it should:
+
+```sh
+dart run tool/soak_test.dart --minutes 10 --concurrency 8 --seed 42
+```
+
+Both run from a clone of the repository, in `packages/durable_queue_sqlite`.
 
 ## Things to know
 

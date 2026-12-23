@@ -139,5 +139,35 @@ String markdown(
     }
     out.writeln();
   }
+  if (rows('memory').isNotEmpty) {
+    final [base, ...larger] = sizes.memoryCompleted;
+    out
+      ..writeln('### Memory')
+      ..writeln()
+      ..writeln(
+        'The most resident memory a new process, compiled ahead of time, '
+        'used to open the storage '
+        'and run ${n(sizes.memoryPending)} pending tasks, with '
+        '${n(base)} completed tasks stored, and how much more it used with '
+        'a longer history. Median of ${sizes.memoryRounds} processes.',
+      )
+      ..writeln()
+      ..writeln(
+        '| Storage | ${n(base)} completed | '
+        '${larger.map((c) => '${n(c)} completed').join(' | ')} |',
+      )
+      ..writeln('| --- |${' --- |' * (larger.length + 1)}');
+    for (final MapEntry(key: name, value: row) in rows('memory')) {
+      final start = v(row, '$base');
+      out.writeln(
+        '| $name | ${formatMegabytes(start)} | '
+        '${larger.map((c) {
+          final more = v(row, '$c') - start;
+          return '${more < 0 ? '−' : '+'}${formatMegabytes(more.abs())}';
+        }).join(' | ')} |',
+      );
+    }
+    out.writeln();
+  }
   return out.toString();
 }
