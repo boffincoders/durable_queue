@@ -103,7 +103,7 @@ The features come in three layers. Most apps need only the first.
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.4
+  durable_queue: ^1.2.0
 ```
 
 ## Packages
@@ -826,6 +826,10 @@ metrics.reset();
 A snapshot has, in total and per task type: enqueued, started, completed, failed, retried, cancelled, and deferred counts, the success rate, and the average and longest run time (from an attempt's start to its outcome) and wait time (from enqueue, or a later `runAt`, to the first attempt). Numbers are kept in memory from the moment `QueueMetrics` is created.
 
 `QueueLogger` turns events, holds, and storage errors into one-line records with a level: `debug` for routine progress, `info` for outcomes, `warning` for retries and storage errors, and `error` for tasks that failed for good. Pass `minLevel` to drop routine records. Records name task ids and types, never payloads.
+
+### DevTools
+
+[`durable_queue_devtools`](https://pub.dev/packages/durable_queue_devtools) adds a tab to Dart and Flutter DevTools with the queue of the running app: tasks and their failures, workflows as a graph, and buttons to retry, hold, or cancel. Add it to `dev_dependencies`; there is no code to write. With more than one queue, name them with `DurableQueue(debugLabel: 'uploads')`.
 
 Worker storage errors are reported as values on `queue.storageErrors` and retried after `storageRetryDelay` (default one second). A failed result write retries persistence without running the handler again. Storage outages hold serialized operations, so enqueue, queries, cancellation, pause, and stop can wait until storage recovers. Failed startup recovery leaves the queue idle and allows another `start()` call.
 

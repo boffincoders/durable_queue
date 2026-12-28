@@ -26,7 +26,7 @@ Use it for Dio retries in Flutter, and for retrying a failed API call even after
 ```yaml
 dependencies:
   dio: ^5.11.1
-  durable_queue: ^1.1.4
+  durable_queue: ^1.2.0
   durable_queue_dio: ^1.0.3
   durable_queue_sqlite: ^1.2.3 # optional: keep requests across restarts
 ```

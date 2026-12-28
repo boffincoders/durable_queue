@@ -870,6 +870,7 @@ ${packages.map((p) => '  - [${p.name}](${Site.url}${p.url}) ${_version(p.dir)}${
 - Keep only the latest save of a record (offline edits): `enqueue(onDuplicate: DuplicatePolicy.replace)`.
 - Encrypt queued data at rest: durable_queue_encryption.
 - Show and debug the queue in the app: durable_queue_flutter's `QueueInspector`.
+- Debug the queue in Dart and Flutter DevTools, with workflows as a graph: durable_queue_devtools.
 
 ## Solutions by problem
 

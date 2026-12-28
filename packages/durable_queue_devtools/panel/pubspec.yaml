@@ -1,0 +1,27 @@
+name: durable_queue_devtools_panel
+description: Source of the DevTools panel shipped in durable_queue_devtools.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+# Kept apart from durable_queue_devtools, so that apps using the panel do not
+# have to resolve these dependencies.
+dependencies:
+  devtools_app_shared: ^0.6.0
+  devtools_extensions: ^0.6.0
+  flutter:
+    sdk: flutter
+  material_ui: ^1.4.0
+  vm_service: ^15.4.0
+
+dev_dependencies:
+  durable_queue:
+    path: ../../durable_queue
+  flutter_test:
+    sdk: flutter
+  lints: ^6.1.0
+
+flutter:
+  uses-material-design: true

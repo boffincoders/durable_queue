@@ -21,6 +21,7 @@ const _published = [
   'durable_queue_connectivity',
   'durable_queue_transfer',
   'durable_queue_workmanager',
+  'durable_queue_devtools',
 ];
 
 /// The other package each integration is built on.

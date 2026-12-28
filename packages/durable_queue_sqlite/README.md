@@ -31,7 +31,7 @@ Everything else (tasks, retries, priorities, dependencies, groups) works exactly
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.4
+  durable_queue: ^1.2.0
   durable_queue_sqlite: ^1.2.3
 ```
 

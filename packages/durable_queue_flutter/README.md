@@ -22,7 +22,7 @@ Flutter integration for [`durable_queue`](https://pub.dev/packages/durable_queue
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.4
+  durable_queue: ^1.2.0
   durable_queue_flutter: ^1.1.3
 ```
 
@@ -117,6 +117,8 @@ QueueInspector(queue: queue) // or inside a DurableQueueScope: QueueInspector()
 * `group: 'photos'` limits it to one group. It follows the system's light or dark mode.
 * It uses only `package:flutter/widgets.dart`, so it fits a Material, Cupertino, or custom app. Give it a bounded height, such as a whole page.
 * Each update reads the counts and the listed tasks from storage. On a queue with a long history, select a status, and purge finished tasks you no longer need.
+
+While you develop, [`durable_queue_devtools`](https://pub.dev/packages/durable_queue_devtools) shows the same in DevTools, with workflows as a graph, and without adding a screen to the app.
 
 To build your own screen, use `QueueInspectorController`: it holds the counts, the filtered tasks, and the same actions, and notifies its listeners.
 

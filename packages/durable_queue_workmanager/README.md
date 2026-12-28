@@ -36,7 +36,7 @@ A starting `DurableQueue` treats every task still marked running as interrupted 
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.4
+  durable_queue: ^1.2.0
   durable_queue_sqlite: ^1.2.3
   durable_queue_workmanager: ^1.1.4
   workmanager: ^0.10.10

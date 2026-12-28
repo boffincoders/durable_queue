@@ -16,6 +16,7 @@ body:
         - durable_queue_sqlite
         - durable_queue_hive
         - durable_queue_encryption
+        - durable_queue_devtools
         - durable_queue_dio
         - durable_queue_flutter
         - durable_queue_connectivity

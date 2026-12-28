@@ -8,7 +8,7 @@ The current version of every package and what it requires. CI compares this tabl
 
 | Package | Version | Core | Dart | Flutter | Built on |
 | --- | --- | --- | --- | --- | --- |
-| [`durable_queue`](https://pub.dev/packages/durable_queue) | 1.1.4 | — | 3.13.0+ | — | — |
+| [`durable_queue`](https://pub.dev/packages/durable_queue) | 1.2.0 | — | 3.13.0+ | — | — |
 | [`durable_queue_sqlite`](https://pub.dev/packages/durable_queue_sqlite) | 1.2.3 | 1.1.1+ | 3.13.0+ | — | `sqlite3` 3.9.2+ |
 | [`durable_queue_drift`](https://pub.dev/packages/durable_queue_drift) | 1.2.3 | 1.1.1+ | 3.13.0+ | — | `drift` 2.35.4+ |
 | [`durable_queue_hive`](https://pub.dev/packages/durable_queue_hive) | 1.0.4 | 1.1.1+ | 3.13.0+ | — | `hive_ce` 2.24.0+ |
@@ -18,6 +18,7 @@ The current version of every package and what it requires. CI compares this tabl
 | [`durable_queue_connectivity`](https://pub.dev/packages/durable_queue_connectivity) | 1.0.5 | 1.1.0+ | 3.13.0+ | 3.47.0+ | `connectivity_plus` 7.3.2+ |
 | [`durable_queue_transfer`](https://pub.dev/packages/durable_queue_transfer) | 1.1.2 | 1.1.1+ | 3.13.0+ | 3.47.0+ | `background_downloader` 9.6.8+ |
 | [`durable_queue_workmanager`](https://pub.dev/packages/durable_queue_workmanager) | 1.1.4 | 1.1.3+ | 3.13.0+ | 3.47.0+ | `workmanager` 0.10.10+ |
+| [`durable_queue_devtools`](https://pub.dev/packages/durable_queue_devtools) | 1.0.0 | 1.2.0+ | 3.13.0+ | — | — |
 
 ## Flutter version
 
@@ -45,6 +46,7 @@ Every package needs Dart 3.13, and Flutter includes Dart: **Flutter 3.47.0 is th
 | `durable_queue_connectivity` | Android, iOS, macOS, Windows, Linux, web | Unit tests with a fake network |
 | `durable_queue_transfer` | Android and iOS. Also macOS, Windows, and Linux, where transfers stop with the app | Unit tests with a fake downloader; the demo app on an Android emulator and an iOS simulator (device tests) |
 | `durable_queue_workmanager` | Android, iOS | Unit tests with a fake Workmanager |
+| `durable_queue_devtools` | Apps in debug or profile mode, except the web, which has not been tested | Widget tests of the panel, and a Dart program over a real VM service, on Linux |
 
 Nothing runs on Windows in CI. The device tests are the [demo app](../examples/durable_queue_demo) being killed in the middle of its uploads; see [how we test](guarantees.md#how-we-test-it).
 
