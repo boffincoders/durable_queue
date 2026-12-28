@@ -1,0 +1,5 @@
+name: durable_queue_devtools
+issueTracker: https://github.com/boffincoders/durable_queue/issues
+version: 1.0.0
+materialIconCodePoint: '0xe044'
+requiresConnection: true

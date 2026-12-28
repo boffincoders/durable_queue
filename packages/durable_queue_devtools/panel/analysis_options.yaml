@@ -1,0 +1,12 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - web/**
+
+linter:
+  rules:
+    # Public constructor parameters keep their public names when the stored
+    # field is private, so an initializing formal would hide the parameter.
+    prefer_initializing_formals: false

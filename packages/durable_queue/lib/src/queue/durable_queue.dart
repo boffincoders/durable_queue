@@ -12,6 +12,7 @@ import '../gates/queue_gate.dart';
 import '../internal/async_lock.dart';
 import '../internal/rate_limiter.dart';
 import '../limits/rate_limit.dart';
+import '../observe/devtools_service.dart';
 import '../registry/task_handler.dart';
 import '../registry/task_registry.dart';
 import '../retry/retry_policy.dart';
@@ -113,7 +114,7 @@ final class DurableQueue {
   /// [gateRecheckInterval] and [gateErrorDelay] must be positive; see their
   /// documentation. [failureHistory] is how many failures each task keeps in
   /// [StoredTask.failures], from 0 (only [StoredTask.lastFailure]) to 20;
-  /// the default is 5.
+  /// the default is 5. [debugLabel] names the queue in DevTools.
   DurableQueue({
     required QueueStorage storage,
     QueueClock? clock,
@@ -122,6 +123,7 @@ final class DurableQueue {
     this.gateRecheckInterval = const Duration(minutes: 5),
     this.gateErrorDelay = const Duration(seconds: 30),
     this.failureHistory = 5,
+    this.debugLabel,
     RandomFraction? randomFraction,
     TaskIdGenerator? idGenerator,
   }) : _storage = storage,
@@ -163,7 +165,12 @@ final class DurableQueue {
         'Must be from 0 to 20',
       );
     }
+    DevToolsService.add(this);
   }
+
+  /// A name for this queue in the `durable_queue_devtools` panel, for apps
+  /// with more than one. It changes nothing else.
+  final String? debugLabel;
 
   /// How many failures each task keeps in [StoredTask.failures]; 0 keeps
   /// only [StoredTask.lastFailure].

@@ -1,0 +1,7 @@
+# The panel ships built, in extension/devtools/build, which git ignores.
+!extension/devtools/build/
+!extension/devtools/build/**
+panel/
+tool/
+build/*
+.dart_tool/

@@ -61,6 +61,7 @@ Full videos on real phones: [iPhone](https://github.com/boffincoders/durable_que
 | [`durable_queue_connectivity`](packages/durable_queue_connectivity) | Network gate for Flutter: tasks wait while offline and start when connectivity returns, with an optional reachability check. | [![pub package](https://img.shields.io/pub/v/durable_queue_connectivity.svg)](https://pub.dev/packages/durable_queue_connectivity) |
 | [`durable_queue_transfer`](packages/durable_queue_transfer) | Uploads and downloads that keep going after the app is minimised or closed: the operating system runs them through `background_downloader`, the queue keeps retries and dependencies. | [![pub package](https://img.shields.io/pub/v/durable_queue_transfer.svg)](https://pub.dev/packages/durable_queue_transfer) |
 | [`durable_queue_workmanager`](packages/durable_queue_workmanager) | Background jobs: run the queue from Workmanager on Android and iOS while the app is away, with a lease that keeps the app and the job from running it at once. | [![pub package](https://img.shields.io/pub/v/durable_queue_workmanager.svg)](https://pub.dev/packages/durable_queue_workmanager) |
+| [`durable_queue_devtools`](packages/durable_queue_devtools) | DevTools extension: see tasks, failures, and workflows of a running app, and retry, hold, or cancel them. | [![pub package](https://img.shields.io/pub/v/durable_queue_devtools.svg)](https://pub.dev/packages/durable_queue_devtools) |
 
 Each integration is a separate package, so the core never forces a database, an HTTP client, or Flutter on you.
 
@@ -133,7 +134,7 @@ Every package is optional. Start with the core and its built-in pieces, then swa
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.4
+  durable_queue: ^1.2.0
 ```
 
 New to it? Start with the [quick start](docs/quickstart.md): a working offline outbox in five minutes. Then the [guide](packages/durable_queue/README.md) goes in three parts: [the basics](packages/durable_queue/README.md#part-1-the-basics) every app needs, [offline-first apps](packages/durable_queue/README.md#part-2-offline-first-apps), and [advanced](packages/durable_queue/README.md#part-3-advanced) features for complex production apps. Everything is also on the [documentation site](https://boffincoders.github.io/durable_queue/). Adapter authors should read the [storage contract](packages/durable_queue/STORAGE.md).
@@ -147,6 +148,7 @@ packages/
   durable_queue_flutter/        Flutter integration (published to pub.dev; outside the workspace)
   durable_queue_transfer/       background uploads and downloads (published to pub.dev; outside the workspace)
   durable_queue_workmanager/    Workmanager background jobs (published to pub.dev; outside the workspace)
+  durable_queue_devtools/       DevTools extension (published to pub.dev); its source is in panel/
   durable_queue_dio/            Dio integration (published to pub.dev)
   durable_queue_drift/          drift storage (published to pub.dev)
   durable_queue_encryption/     encryption at rest (published to pub.dev)

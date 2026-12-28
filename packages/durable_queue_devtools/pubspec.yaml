@@ -1,0 +1,27 @@
+name: durable_queue_devtools
+description: 'DevTools extension for durable_queue: see queued tasks, failures, retries, and task workflows of a running Flutter or Dart app, and act on them.'
+version: 1.0.0
+repository: https://github.com/boffincoders/durable_queue/tree/main/packages/durable_queue_devtools
+issue_tracker: https://github.com/boffincoders/durable_queue/issues
+topics:
+  - devtools
+  - task-queue
+  - offline-first
+  - background-tasks
+  - debugging
+screenshots:
+  - description: A workflow in the DevTools panel, stopped at a step that failed.
+    path: screenshots/workflow.webp
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+# Only durable_queue. The panel is a prebuilt web app in extension/devtools,
+# so its dependencies never take part in an app's version solving.
+dependencies:
+  durable_queue: ^1.2.0
+
+dev_dependencies:
+  lints: ^6.1.0

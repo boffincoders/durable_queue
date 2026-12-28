@@ -213,6 +213,16 @@ const packages = [
         'Run a persistent Flutter task queue inside Workmanager jobs on '
         'Android and iOS, so background sync continues while the app is away.',
   ),
+  Package(
+    'durable_queue_devtools',
+    'A DevTools extension: tasks, failures, live activity, and workflows of a '
+        'running app.',
+    metaTitle: 'durable_queue_devtools: debug a Flutter task queue in DevTools',
+    metaDescription:
+        'DevTools extension for a persistent Flutter task queue. See queued '
+        'tasks, retries, failures, and task workflows of a running app, and '
+        'act on them.',
+  ),
 ];
 
 /// A page rendered from a Markdown file in the repository.

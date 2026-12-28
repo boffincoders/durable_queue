@@ -18,10 +18,10 @@ out="$root/docs/media/banners"
 mkdir -p "$out"
 only="${1:-}"
 
-banner() { # package, line, features separated by |
+banner() { # package, line, features separated by |, other text for the pill
   [[ -z "$only" || "$only" == "$1" ]] || return 0
   local query profile
-  query=$(python3 -c 'import sys, urllib.parse as u; print(u.urlencode(dict(zip(("name", "line", "features"), sys.argv[1:]))))' "$@")
+  query=$(python3 -c 'import sys, urllib.parse as u; print(u.urlencode(dict(zip(("name", "line", "features", "pill"), sys.argv[1:]))))' "$@")
   profile=$(mktemp -d)
   "$chrome" --headless=new --user-data-dir="$profile" --hide-scrollbars \
     --default-background-color=00000000 --force-device-scale-factor=2 \
@@ -53,3 +53,6 @@ banner durable_queue_transfer "Uploads that finish after the app is closed" \
   "Uploads|Downloads|HTTP requests|Retries|Pause and resume"
 banner durable_queue_workmanager "Run the queue while the app is away" \
   "Android and iOS|Built on Workmanager|Lease shared with the app"
+# New: say 160 / 160 once pub.dev has scored it.
+banner durable_queue_devtools "See your task queue in Flutter DevTools" \
+  "Tasks|Failures|Workflow graph|Live activity" "DEVTOOLS EXTENSION  •  MIT LICENSE"

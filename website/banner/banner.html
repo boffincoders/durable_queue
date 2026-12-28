@@ -68,7 +68,7 @@
     </g>
   </svg>
   <div class="text">
-    <span class="pill">160 / 160 PUB POINTS &nbsp;•&nbsp; MIT LICENSE</span><br>
+    <span class="pill" id="pill">160 / 160 PUB POINTS &nbsp;•&nbsp; MIT LICENSE</span><br>
     <h1 id="name"></h1>
     <h2 id="line"></h2>
     <p class="features" id="features"></p>
@@ -78,6 +78,8 @@
 <script>
   const q = new URLSearchParams(location.search);
   for (const id of ['name', 'line']) document.getElementById(id).textContent = q.get(id);
+  // For a package that has no score yet.
+  if (q.has('pill')) document.getElementById('pill').textContent = q.get('pill');
   const list = document.getElementById('features');
   q.get('features').split('|').forEach((f, i) => {
     if (i) list.append(Object.assign(document.createElement('i'), {textContent: '•'}));

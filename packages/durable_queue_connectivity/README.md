@@ -26,7 +26,7 @@ Built on [`connectivity_plus`](https://pub.dev/packages/connectivity_plus), with
 
 ```yaml
 dependencies:
-  durable_queue: ^1.1.4
+  durable_queue: ^1.2.0
   durable_queue_connectivity: ^1.0.5
 ```
 

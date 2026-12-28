@@ -22,6 +22,7 @@ dependencies:
   path_provider: ^2.1.5
 
 dev_dependencies:
+  durable_queue_devtools: ^1.0.0
   flutter_test:
     sdk: flutter
   lints: ^6.1.0
@@ -32,6 +33,8 @@ dependency_overrides:
     path: ../../packages/durable_queue
   durable_queue_connectivity:
     path: ../../packages/durable_queue_connectivity
+  durable_queue_devtools:
+    path: ../../packages/durable_queue_devtools
   durable_queue_dio:
     path: ../../packages/durable_queue_dio
   durable_queue_flutter:

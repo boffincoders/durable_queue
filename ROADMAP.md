@@ -33,11 +33,11 @@ Every package is at 1.0: breaking changes wait for 2.0.
 * Events, counts, `waitFor`, progress reporting, metrics, and logging.
 * Flutter widgets that rebuild from stored tasks and progress.
 * `QueueInspector`, an in-app screen to look inside the queue and retry, cancel, or hold tasks.
+* `durable_queue_devtools`, a DevTools panel with tasks, failures, live activity, and workflows as a graph.
 
 ## Next
 
 * **Encryption guidance.** Clear documentation of key storage, what happens when a key is lost, and which stored fields stay readable.
-* **A DevTools panel.** A `durable_queue_devtools` extension that shows tasks, their failures, progress, and metrics while you debug, with payloads hidden by default, built on `QueueInspectorController`.
 
 ## Considered
 

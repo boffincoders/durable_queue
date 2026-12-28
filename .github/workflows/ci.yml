@@ -464,6 +464,32 @@ jobs:
       - if: matrix.flutter == 'stable'
         run: flutter pub publish --dry-run
 
+  durable_queue_devtools:
+    # The DevTools panel: a Flutter web app in panel/, published prebuilt.
+    name: durable_queue_devtools
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: dart pub get
+      - name: Package
+        working-directory: packages/durable_queue_devtools
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos lib example
+      - name: Panel
+        working-directory: packages/durable_queue_devtools/panel
+        run: |
+          flutter pub get
+          flutter analyze --fatal-infos
+          flutter test
+      # Builds the panel as a release does, and lets DevTools validate it.
+      - run: packages/durable_queue_devtools/tool/build_panel.sh
+      - working-directory: packages/durable_queue_devtools
+        run: dart pub publish --dry-run
+
   durable_queue_demo:
     # The demo app: analysis and the demo server tests. The kill tests on an
     # emulator and a simulator are in device-tests.yml.

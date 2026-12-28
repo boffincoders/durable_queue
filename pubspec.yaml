@@ -9,6 +9,7 @@ environment:
 
 workspace:
   - packages/durable_queue
+  - packages/durable_queue_devtools
   - packages/durable_queue_dio
   - packages/durable_queue_drift
   - packages/durable_queue_encryption

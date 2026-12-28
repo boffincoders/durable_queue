@@ -1,3 +1,11 @@
+## 1.2.0
+
+* New: the queue can be inspected with `durable_queue_devtools`, a DevTools
+  extension that shows tasks, failures, and workflows of a running app. In
+  debug and profile builds, the queue answers it over the VM service. Release
+  builds do nothing.
+* New: `DurableQueue(debugLabel: ...)` names a queue in that panel.
+
 ## 1.1.4
 
 Documentation only.
